@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLink BDMS - Hệ thống Quản lý Người hiến máu & Hồ sơ PMO</title>
+    <style>
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #991b1b;
+            --primary-light: #fef2f2;
+            --secondary: #1e293b;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --green-bg: #dcfce7;
+            --yellow: #d97706;
+            --yellow-bg: #fef3c7;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --blue: #2563eb;
+            --blue-bg: #dbeafe;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 265px;
+            background-color: var(--secondary);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            padding: 20px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #94a3b8;
+            display: block;
+        }
+
+        .nav-menu {
+            padding: 16px 12px;
+            flex: 1;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #94a3b8;
+            padding: 8px 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            color: #cbd5e1;
+            cursor: pointer;
+            margin-bottom: 4px;
+            font-size: 14px;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .event-badge {
+            margin: 16px;
+            padding: 12px;
+            background: #0f172a;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .event-badge strong {
+            display: block;
+            color: #f8fafc;
+            margin-bottom: 4px;
+        }
+
+        .event-badge span {
+            color: #94a3b8;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .topbar {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-title {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .role-select {
+            padding: 6px 10px;
+            border-radius: 20px;
+            border: 1px solid #fecaca;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 24px 28px;
+            max-width: 1340px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        /* Cards & Grids */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .stat-title {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            margin-top: 6px;
+            color: var(--green);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* Blood Type Grid */
+        .blood-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 12px;
+        }
+
+        .blood-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            background: #f8fafc;
+        }
+
+        .blood-box.critical {
+            background: var(--red-bg);
+            border-color: #fca5a5;
+        }
+
+        .blood-box.warning {
+            background: var(--yellow-bg);
+            border-color: #fcd34d;
+        }
+
+        .blood-type {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .blood-count {
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .blood-status {
+            font-size: 11px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Alerts */
+        .alert-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 13.5px;
+            gap: 12px;
+        }
+
+        .alert-red {
+            background: var(--red-bg);
+            color: #991b1b;
+            border-left: 4px solid var(--red);
+        }
+
+        .alert-yellow {
+            background: var(--yellow-bg);
+            color: #92400e;
+            border-left: 4px solid var(--yellow);
+        }
+
+        /* Forms & Inputs */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: #15803d;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .btn-blue:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+
+        .btn-outline {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        th, td {
+            padding: 11px 13px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .badge-green { background: var(--green-bg); color: var(--green); }
+        .badge-yellow { background: var(--yellow-bg); color: var(--yellow); }
+        .badge-red { background: var(--red-bg); color: var(--red); }
+        .badge-blue { background: var(--blue-bg); color: var(--blue); }
+        .badge-gray { background: #f1f5f9; color: #475569; }
+
+        /* Filter Bar */
+        .filter-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .filter-toolbar input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .filter-toolbar select {
+            width: 210px;
+        }
+
+        /* Scanner Box */
+        .scanner-bar {
+            background: #1e293b;
+            color: #fff;
+            padding: 16px;
+            border-radius: 8px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .scanner-bar input {
+            flex: 1;
+            min-width: 220px;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 15px;
+            font-family: monospace;
+        }
+
+        /* Checklist QR */
+        .qr-checklist {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .qr-checklist label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .qr-checklist label:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #fff;
+            border-radius: 10px;
+            max-width: 520px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            border-left: 4px solid var(--green);
+            max-width: 420px;
+        }
+
+        .info-box {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            line-height: 1.65;
+        }
+
+        .audit-list {
+            max-height: 210px;
+            overflow-y: auto;
+            font-size: 12.5px;
+        }
+
+        .audit-row {
+            padding: 8px 10px;
+            border-bottom: 1px dashed var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 18px 20px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .chart-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .chart-card-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .chart-card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .chart-wrapper {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        .report-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .kpi-pill-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .kpi-pill {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+        .kpi-pill .lbl {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .kpi-pill .val {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+        .pmo-subtabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .pmo-subtab-btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pmo-subtab-btn:hover {
+            background: #f1f5f9;
+        }
+        .pmo-subtab-btn.active {
+            background: var(--secondary);
+            color: #fff;
+            border-color: var(--secondary);
+        }
+        .pmo-pane {
+            display: none;
+        }
+        .pmo-pane.active {
+            display: block;
+        }
+        .smart-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+        .smart-box {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            background: #f8fafc;
+        }
+        .smart-letter {
+            display: inline-flex;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .wbs-l1 { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
+        .wbs-l2 { background: #f8fafc; font-weight: 600; padding-left: 26px !important; }
+        .wbs-l3 { padding-left: 46px !important; color: var(--text-main); }
+        .gantt-table th, .gantt-table td {
+            padding: 7px 6px;
+            font-size: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .gantt-table td.task-col, .gantt-table th.task-col {
+            text-align: left;
+            padding: 8px 10px;
+            min-width: 230px;
+            position: sticky;
+            left: 0;
+            background: #fff;
+            z-index: 2;
+        }
+        .gantt-table th.task-col { background: #f8fafc; }
+        .gantt-bar {
+            height: 16px;
+            border-radius: 4px;
+            background: var(--blue);
+            margin: 0 auto;
+        }
+        .gantt-bar.milestone {
+            background: var(--primary);
+        }
+        .gantt-bar.done {
+            background: var(--green);
+        }
+        .raci-cell {
+            text-align: center !important;
+            font-weight: 700;
+        }
+        .raci-R { background: #fee2e2; color: #991b1b; }
+        .raci-A { background: #fef3c7; color: #92400e; }
+        .raci-C { background: #dbeafe; color: #1e40af; }
+        .raci-I { background: #f1f5f9; color: #475569; }
+
+        .live-sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulseDot 1.8s infinite;
+        }
+        @keyframes pulseDot {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .score-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #7f1d1d 100%);
+            color: #fff;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .score-badge-big {
+            background: #16a34a;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 15px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+        }
+        .barcode-preview {
+            border: 1px dashed #94a3b8;
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+        .barcode-bars {
+            height: 34px;
+            background: repeating-linear-gradient(
+                90deg,
+                #0f172a 0px, #0f172a 2px,
+                #ffffff 2px, #ffffff 4px,
+                #0f172a 4px, #0f172a 7px,
+                #ffffff 7px, #ffffff 9px,
+                #0f172a 9px, #0f172a 10px,
+                #ffffff 10px, #ffffff 13px
+            );
+            margin-bottom: 6px;
+        }
+        @media print {
+            .sidebar, .topbar, .report-toolbar, .pmo-subtabs, .btn, .modal-backdrop, .toast { display: none !important; }
+            .main-content { width: 100%; }
+            .tab-section.active { display: block !important; }
+            .pmo-pane.active { display: block !important; }
+            .card, .chart-card { break-inside: avoid; box-shadow: none; }
+        }
+
+        @media (max-width: 900px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+        @media print {
+            .sidebar, .topbar, .report-toolbar, .btn { display: none !important; }
+            .main-content { width: 100%; }
+            .tab-section { display: none !important; }
+            #tab-reports { display: block !important; }
+            .card, .chart-card { break-inside: avoid; box-shadow: none; }
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">+</div>
+            <div class="brand-text">
+                <h1>LifeLink BDMS</h1>
+                <span>Blood Donor & PMO Suite </span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-label">Phân hệ vận hành</div>
+            <button class="nav-item active" onclick="switchTab('dashboard', this)">
+                📊 Tổng quan & Danh sách ĐK
+            </button>
+            <button class="nav-item" onclick="switchTab('donor', this)">
+                🪪 Tiếp nhận & Sàng lọc (Trạm 1-2)
+            </button>
+            <button class="nav-item" onclick="switchTab('inventory', this)">
+                🩸 Xét nghiệm & Kho máu (Trạm 4-5)
+            </button>
+            <button class="nav-item" onclick="switchTab('emergency', this)">
+                🚨 Điều phối Khẩn cấp
+            </button>
+            <button class="nav-item" onclick="switchTab('reports', this)">
+                📈 Báo cáo & Thống kê động
+            </button>
+            <button class="nav-item" onclick="switchTab('pmo', this)">
+                🗂️ Hồ sơ Quản trị Dự án (PMO)
+            </button>
+        </nav>
+
+        <div class="event-badge">
+            <strong>ĐỢT HIẾN MÁU HIỆN TẠI</strong>
+            <span>ĐH Quốc Gia Hà Nội - 26/11/2026<br>Chỉ tiêu: 250 đơn vị máu</span>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="page-title" id="topbar-title">Bảng điều khiển Tổng quan & Danh sách Đăng ký</div>
+            <div class="user-info">
+                <span>Vai trò hiện tại:</span>
+                <span class="live-sync-pill" title="Dữ liệu tự động lưu vào localStorage trình duyệt">
+                    <span class="live-dot"></span> Auto-Save
+                </span>
+                <button class="btn btn-outline btn-sm" onclick="resetDemoState()" title="Khôi phục dữ liệu mẫu ban đầu">↺ Reset</button>
+                                <select id="role-switcher" class="role-select" onchange="changeRole()">
+                    <option value="Trưởng đoàn / Quản lý">Trưởng đoàn / Quản lý</option>
+                    <option value="Tiếp đón & Bác sĩ sàng lọc">Tiếp đón & Bác sĩ sàng lọc</option>
+                    <option value="KTV Xét nghiệm & Thủ kho">KTV Xét nghiệm & Thủ kho</option>
+                    <option value="Điều phối viên Khẩn cấp">Điều phối viên Khẩn cấp</option>
+                </select>
+                <span>26/11/2026</span>
+            </div>
+        </header>
+
+        <div class="container">
+
+            <!-- TAB 1: DASHBOARD & REGISTRATION LIST -->
+            <section id="tab-dashboard" class="tab-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-title">TỔNG ĐĂNG KÝ HÔM NAY</div>
+                        <div class="stat-value" id="stat-reg">245</div>
+                        <div class="stat-sub">↑ Đặt lịch & khai báo QR trực tuyến</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">ĐÃ LẤY MÁU THÀNH CÔNG</div>
+                        <div class="stat-value" id="stat-collected">180 / 250</div>
+                        <div class="stat-sub" id="stat-collected-pct">Đạt 72.0% chỉ tiêu ngày hội</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">TẠM HOÃN SÀNG LỌC</div>
+                        <div class="stat-value" id="stat-deferred">22</div>
+                        <div class="stat-sub" style="color: var(--yellow);">Huyết áp / Chưa đủ 84 ngày / Y tế</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">TÚI MÁU SẴN SÀNG XUẤT</div>
+                        <div class="stat-value" id="stat-ready">179</div>
+                        <div class="stat-sub">Đã đạt 4/4 xét nghiệm sàng lọc</div>
+                    </div>
+                </div>
+
+                <!-- Danh sách đăng ký hiến máu -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">📋 Danh sách Đăng ký Hiến máu & Check-in tại điểm tiếp nhận</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Tự động kiểm tra quy tắc 84 ngày giữa 2 lần hiến, cảnh báo khai báo y tế QR và chuyển sang Trạm khám</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn btn-primary btn-sm" onclick="openAddRegModal()">+ Đăng ký / Khai báo QR</button>
+                            <button class="btn btn-outline btn-sm" onclick="exportRegistrationCSV()">📥 Xuất CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-toolbar">
+                        <input type="text" id="reg-search" class="form-control" onkeyup="filterRegistrations()" placeholder="Tìm theo Họ tên, Số CCCD, SĐT hoặc Mã ĐK (VD: DK-041)...">
+                        <select id="reg-status-filter" class="form-control" onchange="filterRegistrations()">
+                            <option value="ALL">Tất cả trạng thái</option>
+                            <option value="WAITING">Chờ Check-in</option>
+                            <option value="CHECKED_IN">Đã Check-in / Chờ khám</option>
+                            <option value="APPROVED">Đã duyệt lấy máu</option>
+                            <option value="INELIGIBLE">Không đủ ĐK / Tạm hoãn</option>
+                        </select>
+                        <select id="reg-slot-filter" class="form-control" onchange="filterRegistrations()">
+                            <option value="ALL">Tất cả khung giờ</option>
+                            <option value="08:00 - 09:30">08:00 - 09:30</option>
+                            <option value="09:30 - 11:00">09:30 - 11:00</option>
+                            <option value="13:30 - 15:00">13:30 - 15:00</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã ĐK</th>
+                                    <th>Người đăng ký</th>
+                                    <th>CCCD / SĐT</th>
+                                    <th>Nhóm máu</th>
+                                    <th>Khung giờ</th>
+                                    <th>Điều kiện 84d & QR</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reg-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Biểu đồ số liệu vận hành động trên Dashboard -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">📈 Tiến độ tiếp nhận máu theo khung giờ (Đơn vị)</div>
+                                <div class="chart-card-sub">Tự động cập nhật khi duyệt lấy máu tại Trạm 2</div>
+                            </div>
+                            <span class="badge badge-green">Live Sync</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-hourly-intake"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">🩸 Cơ cấu Tồn kho & Ngưỡng an toàn theo nhóm máu</div>
+                                <div class="chart-card-sub">So sánh tồn kho hiện tại với định mức tối thiểu</div>
+                            </div>
+                            <span class="badge badge-blue">Thời gian thực</span>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-blood-stock"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tồn kho theo nhóm máu -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Tồn kho sẵn sàng theo nhóm máu (Đồng bộ theo thời gian thực)</div>
+                    </div>
+                    <div class="blood-grid" id="blood-stock-grid"></div>
+                </div>
+
+                <!-- Cảnh báo vận hành & Audit log -->
+                <div class="grid-2">
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div class="card-title">Cảnh báo vận hành cần xử lý</div>
+                        </div>
+                        <div id="dynamic-alerts"></div>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <div class="card-header">
+                            <div class="card-title">Nhật ký thao tác hệ thống (Audit Log)</div>
+                        </div>
+                        <div class="audit-list" id="audit-log-box"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: DONOR & SCREENING -->
+            <section id="tab-donor" class="tab-section">
+                <div class="grid-2">
+                    <!-- Trạm 1 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Trạm 1: Check-in & Kiểm tra điều kiện 84 ngày</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Quét mã QR CCCD / Nhập số CCCD hoặc SĐT</label>
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="cccd-input" class="form-control" value="001098004521" placeholder="Nhập CCCD...">
+                                <button class="btn btn-primary" onclick="checkDonorEligibility()">Tra cứu</button>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 12px; font-size: 12px; color: var(--text-muted);">
+                            Thử nhanh:
+                            <a href="#" onclick="setDemoDonor('001098004521'); return false;">Đủ 84 ngày (O+)</a> |
+                            <a href="#" onclick="setDemoDonor('001204009988'); return false;">Chưa đủ 84 ngày (A+)</a> |
+                            <a href="#" onclick="setDemoDonor('001306001122'); return false;">Có cảnh báo y tế QR</a>
+                        </div>
+
+                        <div id="donor-profile-box" class="info-box"></div>
+
+                        <div class="qr-checklist" style="margin-top: 14px;">
+                            <strong style="display:block; margin-bottom: 8px;">Xác nhận nhanh phiếu sàng lọc y tế:</strong>
+                            <label><input type="checkbox" id="chk-med-1" onchange="evaluateScreeningGate()"> Có bệnh lý mãn tính (tim mạch, huyết áp, tiểu đường) hoặc đang dùng kháng sinh trong 14 ngày qua</label>
+                            <label><input type="checkbox" id="chk-med-2" onchange="evaluateScreeningGate()"> Có xăm mình, xỏ khuyên, phẫu thuật hoặc truyền máu trong 6 tháng qua</label>
+                        </div>
+                    </div>
+
+                    <!-- Trạm 2 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Trạm 2: Bác sĩ Khám sàng lọc & Cấp mã Barcode</div>
+                        </div>
+                        <div class="grid-2" style="gap: 12px;">
+                            <div class="form-group">
+                                <label>Cân nặng (kg) [Nam ≥ 45, Nữ ≥ 42]</label>
+                                <input type="number" id="scr-weight" class="form-control" value="65" oninput="evaluateScreeningGate()">
+                            </div>
+                            <div class="form-group">
+                                <label>Huyết sắc tố Hb (g/L) [≥ 120]</label>
+                                <input type="number" id="scr-hb" class="form-control" value="135" oninput="evaluateScreeningGate()">
+                            </div>
+                            <div class="form-group">
+                                <label>Huyết áp (mmHg)</label>
+                                <input type="text" id="scr-bp" class="form-control" value="120/80">
+                            </div>
+                            <div class="form-group">
+                                <label>Mạch (lần/phút)</label>
+                                <input type="number" id="scr-pulse" class="form-control" value="78">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chỉ định thể tích lấy máu</label>
+                            <select id="scr-vol" class="form-control">
+                                <option value="350ml">350 ml (Tiêu chuẩn)</option>
+                                <option value="250ml">250 ml</option>
+                                <option value="450ml">450 ml</option>
+                            </select>
+                        </div>
+
+                        <div id="gate-warning" style="display:none; margin-bottom: 12px; padding: 10px 12px; border-radius: 6px; background: var(--red-bg); color: var(--red); font-size: 13px; font-weight: 600;"></div>
+
+                        <div style="display: flex; gap: 10px; margin-top: 12px;">
+                            <button class="btn btn-success" id="btn-approve-scr" style="flex: 1; justify-content: center;" onclick="approveScreening()">
+                                ✓ DUYỆT & IN BỘ TEM BARCODE
+                            </button>
+                            <button class="btn btn-outline" onclick="deferScreening()">
+                                ✕ Tạm hoãn
+                            </button>
+                        </div>
+
+                        <div id="barcode-result" style="display:none; margin-top: 14px; padding: 12px; border-radius: 6px; font-size: 13px;"></div>
+                    </div>
+                </div>
+
+                <!-- Trạm 3: Theo dõi lấy máu & Tách chế phẩm máu -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <div class="card-title">Trạm 3: Lấy máu tại giường & Tách chế phẩm máu (Hồng cầu / Tiểu cầu / Huyết tương)</div>
+                            <span style="font-size: 12px; color: var(--text-muted);">Xác nhận hoàn tất lấy máu hoặc điều chế thành phẩm từ túi máu toàn phần</span>
+                        </div>
+                        <button class="btn btn-blue btn-sm" onclick="openSplitModal()">🧬 Tách chế phẩm máu</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã túi / Lô</th>
+                                    <th>Người hiến / Trạng thái</th>
+                                    <th>Nhóm máu</th>
+                                    <th>Thể tích / Loại</th>
+                                    <th>Phản ứng / Ghi chú</th>
+                                    <th>Thao tác Trạm 3</th>
+                                </tr>
+                            </thead>
+                            <tbody id="station3-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: INVENTORY & BARCODE -->
+            <section id="tab-inventory" class="tab-section">
+                <div class="scanner-bar">
+                    <span>🔍 QUÉT MÃ TÚI MÁU:</span>
+                    <input type="text" id="barcode-search" onkeyup="filterBags()" placeholder="Quét hoặc nhập mã vạch (VD: VN26110042, VN26110044)...">
+                    <button class="btn btn-primary" onclick="exportSelectedBags()">Tạo Phiếu Xuất Kho</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Danh sách Đơn vị máu trong kho (Xét nghiệm 4 chỉ số & Khóa an toàn)</div>
+                        <span style="font-size: 12px; color: var(--text-muted);">* Túi chưa có đủ 4/4 kết quả xét nghiệm âm tính sẽ tự động khóa xuất kho</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Chọn</th>
+                                    <th>Mã túi (Barcode)</th>
+                                    <th>Nhóm máu</th>
+                                    <th>Chế phẩm & Thể tích</th>
+                                    <th>Hạn sử dụng</th>
+                                    <th>Xét nghiệm (HIV/HBV/HCV/GM)</th>
+                                    <th>Trạng thái kho</th>
+                                    <th>Cập nhật XN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bag-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: EMERGENCY MATCHING -->
+            <section id="tab-emergency" class="tab-section">
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Tiếp nhận Yêu cầu Máu Khẩn cấp từ Bệnh viện</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Bệnh viện yêu cầu</label>
+                            <select id="em-hospital" class="form-control">
+                                <option value="BV Hữu nghị Việt Đức (4.2 km)">Bệnh viện Hữu nghị Việt Đức (Cách 4.2 km)</option>
+                                <option value="BV Bạch Mai (6.5 km)">Bệnh viện Bạch Mai (Cách 6.5 km)</option>
+                                <option value="BV Đại học Y Hà Nội (5.1 km)">Bệnh viện Đại học Y Hà Nội (Cách 5.1 km)</option>
+                            </select>
+                        </div>
+                        <div class="grid-2" style="gap: 12px;">
+                            <div class="form-group">
+                                <label>Nhóm máu cần gấp</label>
+                                <select id="em-blood" class="form-control">
+                                    <option value="O-">O- (Nhóm hiếm)</option>
+                                    <option value="AB-">AB- (Nhóm hiếm)</option>
+                                    <option value="O+">O+</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Số lượng cần (Đơn vị)</label>
+                                <input type="number" id="em-qty" class="form-control" value="3" min="1">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Mức độ ưu tiên</label>
+                            <select id="em-priority" class="form-control">
+                                <option>🔴 Cấp cứu tối khẩn (Cần trong &lt; 30 phút)</option>
+                                <option>🟠 Khẩn cấp (Phẫu thuật trong ngày)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="runEmergencyMatch()">
+                            ⚡ KÍCH HOẠT THUẬT TOÁN GHÉP NGƯỜI HIẾN GẦN NHẤT
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Kết quả Ghép người hiến phù hợp & Gửi SMS/Zalo</div>
+                        </div>
+                        <div id="match-results">
+                            <div class="info-box" style="text-align: center; color: var(--text-muted); padding: 40px 20px;">
+                                Chọn nhóm máu và nhấn <strong>"Kích hoạt thuật toán ghép"</strong> để lọc người hiến đủ điều kiện nghỉ ≥ 84 ngày, không có chống chỉ định và sắp xếp theo khoảng cách gần bệnh viện nhất.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: EXECUTIVE DYNAMIC REPORTS -->
+            <section id="tab-reports" class="tab-section">
+                <div class="score-banner">
+                    <div>
+                        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.6px; color:#fca5a5; font-weight:700;">Chỉ số đánh giá chất lượng giải pháp & hồ sơ PMO</div>
+                        <div style="font-size:20px; font-weight:800; margin-top:4px;">LifeLink BDMS — Đạt chuẩn vận hành thực tế & quản trị dự án toàn diện</div>
+                        <div style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">Tích hợp: Quy tắc 84 ngày • Khóa xuất kho 4 XN • Tách chế phẩm máu • Ghép nhóm máu hiếm • Biểu đồ động • Hồ sơ PMO 6 phần • Lưu trữ localStorage</div>
+                    </div>
+                </div>
+
+                                <div class="report-toolbar">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <strong style="font-size:14px;">Kỳ báo cáo:</strong>
+                        <select id="report-period" class="form-control" style="width:auto;" onchange="updateExecutiveCharts()">
+                            <option value="today">Ngày hội hiện tại (26/11/2026 - Live)</option>
+                            <option value="week">Tuần 4 - Tháng 11/2026 (Tổng hợp 7 ngày)</option>
+                            <option value="month">Tháng 11/2026 (Toàn chiến dịch)</option>
+                        </select>
+                        <select id="report-station" class="form-control" style="width:auto;" onchange="updateExecutiveCharts()">
+                            <option value="ALL">Tất cả điểm tiếp nhận</option>
+                            <option value="VNU">Điểm ĐH Quốc Gia Hà Nội</option>
+                            <option value="MOBILE">Xe lưu động Cầu Giấy</option>
+                        </select>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="exportExecutiveSummaryCSV()">📥 Xuất CSV Báo cáo</button>
+                        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ In / Xuất PDF Báo cáo Lãnh đạo</button>
+                    </div>
+                </div>
+
+                <div class="kpi-pill-row">
+                    <div class="kpi-pill">
+                        <div class="lbl">TỶ LỆ HOÀN THÀNH CHỈ TIÊU</div>
+                        <div class="val" id="rep-kpi-target" style="color:var(--green);">72.0%</div>
+                    </div>
+                    <div class="kpi-pill">
+                        <div class="lbl">TỶ LỆ ĐẠT SÀNG LỌC LÂM SÀNG</div>
+                        <div class="val" id="rep-kpi-pass" style="color:var(--blue);">89.1%</div>
+                    </div>
+                    <div class="kpi-pill">
+                        <div class="lbl">TỶ LỆ AN TOÀN XÉT NGHIỆM 4/4</div>
+                        <div class="val" id="rep-kpi-safe" style="color:var(--green);">99.4%</div>
+                    </div>
+                    <div class="kpi-pill">
+                        <div class="lbl">THỜI GIAN XỬ LÝ TRUNG BÌNH</div>
+                        <div class="val" id="rep-kpi-time">18 phút</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">1. Phễu chuyển đổi Quy trình Hiến máu (Funnel)</div>
+                                <div class="chart-card-sub">Đăng ký → Check-in → Đạt sàng lọc → Nhập kho đạt chuẩn</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-funnel"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">2. Phân tích Nguyên nhân Tạm hoãn Sàng lọc</div>
+                                <div class="chart-card-sub">Hỗ trợ Trưởng đoàn điều chỉnh truyền thông & tư vấn</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-deferral"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">3. Cơ cấu Chế phẩm máu & Thể tích thu nhận</div>
+                                <div class="chart-card-sub">Phân bổ túi 250ml / 350ml / 450ml và chế phẩm tách chiết</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-components"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card-header">
+                            <div>
+                                <div class="chart-card-title">4. So sánh Tiếp nhận & Xuất cấp Bệnh viện</div>
+                                <div class="chart-card-sub">Cân đối cung - cầu theo từng nhóm máu</div>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-supply-demand"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">📑 Bảng Tổng hợp Số liệu Báo cáo Nhanh cho Cấp trên</div>
+                        <span style="font-size:12px; color:var(--text-muted);" id="report-timestamp">Cập nhật tự động theo dữ liệu vận hành</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Chỉ tiêu đánh giá</th>
+                                    <th>Kế hoạch / Định mức</th>
+                                    <th>Thực tế đạt được</th>
+                                    <th>Tỷ lệ (%)</th>
+                                    <th>Đánh giá vận hành</th>
+                                </tr>
+                            </thead>
+                            <tbody id="executive-summary-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: PMO PORTFOLIO & GOVERNANCE -->
+            <section id="tab-pmo" class="tab-section">
+                <div class="report-toolbar">
+                    <div>
+                        <strong style="font-size:15px;">🗂️ Hồ sơ Quản trị Dự án: Hệ thống Quản lý Người hiến máu & Điều phối Kho máu (LifeLink BDMS)</strong>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Mã dự án: PMO-VNU-2026 • Chuẩn quản trị PMBOK / Agile Hybrid • Thời gian triển khai: 14 Tuần</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="exportPMOCSV()">📥 Xuất CSV Hồ sơ PMO</button>
+                        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ In Hồ sơ Dự án</button>
+                    </div>
+                </div>
+
+                <!-- Sub-navigation inside PMO -->
+                <div class="pmo-subtabs">
+                    <button class="pmo-subtab-btn active" onclick="switchPMOPane('scope', this)">1. Scope & Mục tiêu SMART</button>
+                    <button class="pmo-subtab-btn" onclick="switchPMOPane('wbs', this)">2. WBS 3 Cấp</button>
+                    <button class="pmo-subtab-btn" onclick="switchPMOPane('gantt', this)">3. Tiến độ Gantt 14 Tuần</button>
+                    <button class="pmo-subtab-btn" onclick="switchPMOPane('raci', this)">4. Ma trận RACI</button>
+                    <button class="pmo-subtab-btn" onclick="switchPMOPane('budget', this)">5. Dự toán Ngân sách</button>
+                    <button class="pmo-subtab-btn" onclick="switchPMOPane('risk', this)">6. Sổ đăng ký Rủi ro (Risk Register)</button>
+                </div>
+
+                <!-- PANE 1: SCOPE & SMART -->
+                <div id="pmo-pane-scope" class="pmo-pane active">
+                    <div class="grid-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">✅ Phạm vi Trong dự án (In-Scope)</div>
+                            </div>
+                            <ul style="padding-left:18px; font-size:13.5px; line-height:1.75;">
+                                <li>Số hóa quy trình tiếp nhận đa điểm (tại Viện, điểm cố định ngoại viện, xe lưu động) & khai báo y tế QR.</li>
+                                <li>Tự động hóa kiểm tra quy tắc an toàn <strong>84 ngày</strong> giữa 2 lần hiến máu và khóa duyệt khám nếu có chống chỉ định.</li>
+                                <li>Quản lý vòng đời túi máu bằng mã vạch đồng bộ (Phiếu khám – Ống mẫu – Túi máu) & khóa xuất kho tự động khi chưa đạt 4/4 xét nghiệm (HIV, HBV, HCV, Giang mai).</li>
+                                <li>Thuật toán ghép người hiến nhóm máu hiếm (O-, AB-) theo bán kính địa lý & gửi cảnh báo khẩn cấp SMS/Zalo.</li>
+                                <li>Dashboard báo cáo điều hành thời gian thực và phân hệ Hồ sơ quản trị PMO phục vụ nghiệm thu.</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">🚫 Ngoài phạm vi (Out-of-Scope) & Ràng buộc</div>
+                            </div>
+                            <ul style="padding-left:18px; font-size:13.5px; line-height:1.75;">
+                                <li><strong>Ngoài phạm vi:</strong> Không thay thế hệ thống bệnh án điện tử (HIS/EMR) nội bộ của các bệnh viện tiếp nhận máu; không trực tiếp xử lý thanh toán bảo hiểm y tế cho bệnh nhân nhận truyền máu.</li>
+                                <li><strong>Ràng buộc pháp lý:</strong> Tuân thủ Thông tư 26/2013/TT-BYT về hướng dẫn hoạt động truyền máu và quy định bảo mật dữ liệu cá nhân (Nghị định 13/2023/NĐ-CP).</li>
+                                <li><strong>Ràng buộc tiến độ & ngân sách:</strong> Hoàn thành toàn bộ 5 giai đoạn trong <strong>14 tuần</strong> với tổng mức đầu tư <strong>485.000.000 VNĐ</strong> (bao gồm quỹ dự phòng 10%).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">🎯 Mục tiêu Dự án theo Tiêu chí SMART</div>
+                        </div>
+                        <div class="smart-grid">
+                            <div class="smart-box">
+                                <div class="smart-letter">S</div>
+                                <strong>Specific (Cụ thể)</strong>
+                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Xây dựng nền tảng quản lý tập trung từ khâu đặt lịch, khám sàng lọc, xét nghiệm 4 chỉ số đến xuất kho và huy động máu hiếm khẩn cấp.</p>
+                            </div>
+                            <div class="smart-box">
+                                <div class="smart-letter">M</div>
+                                <strong>Measurable (Đo lường được)</strong>
+                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Giảm thời gian tiếp nhận & sàng lọc xuống <strong>≤ 18 phút/người</strong>; <strong>100% túi máu</strong> kiểm soát mã vạch và <strong>0% sai sót</strong> xuất kho túi chưa đạt XN.</p>
+                            </div>
+                            <div class="smart-box">
+                                <div class="smart-letter">A</div>
+                                <strong>Achievable (Khả thi)</strong>
+                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Phát triển trên kiến trúc Web/Cloud chuẩn hóa, tích hợp máy quét QR/Barcode sẵn có tại các điểm hiến máu cố định và lưu động.</p>
+                            </div>
+                            <div class="smart-box">
+                                <div class="smart-letter">R</div>
+                                <strong>Relevant (Thực tiễn)</strong>
+                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Giải quyết trực tiếp bài toán thiếu hụt cục bộ nhóm máu hiếm, quản lý đa điểm tiếp nhận và minh bạch số liệu báo cáo lãnh đạo.</p>
+                            </div>
+                            <div class="smart-box">
+                                <div class="smart-letter">T</div>
+                                <strong>Time-bound (Có thời hạn)</strong>
+                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Hoàn thành phân tích, phát triển, kiểm thử UAT, đào tạo nhân sự y tế và vận hành chính thức (Go-Live) trong <strong>14 tuần</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANE 2: WBS 3 LEVELS -->
+                <div id="pmo-pane-wbs" class="pmo-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">🌲 Cấu trúc Phân rã Công việc (WBS 3 Cấp - Work Breakdown Structure)</div>
+                                <span style="font-size:12px; color:var(--text-muted);">Cấu trúc phân cấp: Cấp 1 (Giai đoạn) → Cấp 2 (Gói công việc chính) → Cấp 3 (Hạng mục bàn giao cụ thể)</span>
+                            </div>
+                            <select id="wbs-filter" class="form-control" style="width:220px;" onchange="renderWBS()">
+                                <option value="ALL">Tất cả 5 Giai đoạn (Cấp 1)</option>
+                                <option value="1">1.0 Khởi tạo & Phân tích nghiệp vụ</option>
+                                <option value="2">2.0 Thiết kế Kiến trúc & UI/UX</option>
+                                <option value="3">3.0 Phát triển Phần mềm & Tích hợp</option>
+                                <option value="4">4.0 Kiểm thử & Bảo mật Y tế</option>
+                                <option value="5">5.0 Triển khai, Đào tạo & Bàn giao</option>
+                            </select>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th style="width:95px;">Mã WBS</th>
+                                        <th style="width:85px;">Cấp độ</th>
+                                        <th>Tên hạng mục công việc / Sản phẩm bàn giao</th>
+                                        <th>Đơn vị phụ trách</th>
+                                        <th>Thời lượng</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="wbs-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANE 3: GANTT 14 WEEKS -->
+                <div id="pmo-pane-gantt" class="pmo-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">📅 Biểu đồ Tiến độ Dự án Gantt 14 Tuần (W1 – W14)</div>
+                                <span style="font-size:12px; color:var(--text-muted);">
+                                    <span style="color:var(--green); font-weight:700;">■ Hoàn thành</span> &nbsp;|&nbsp;
+                                    <span style="color:var(--blue); font-weight:700;">■ Đang/Sắp triển khai</span> &nbsp;|&nbsp;
+                                    <span style="color:var(--primary); font-weight:700;">■ Cột mốc nghiệm thu (Milestone)</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="gantt-table">
+                                <thead>
+                                    <tr>
+                                        <th class="task-col">Gói công việc (WBS)</th>
+                                        <th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th>
+                                        <th>W8</th><th>W9</th><th>W10</th><th>W11</th><th>W12</th><th>W13</th><th>W14</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="gantt-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANE 4: RACI MATRIX -->
+                <div id="pmo-pane-raci" class="pmo-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">👥 Ma trận Phân công Trách nhiệm RACI</div>
+                                <span style="font-size:12px; color:var(--text-muted);">
+                                    <strong>R</strong>: Thực hiện (Responsible) • <strong>A</strong>: Phê duyệt/Chịu trách nhiệm cuối (Accountable) • <strong>C</strong>: Tham vấn (Consulted) • <strong>I</strong>: Nhận thông báo (Informed)
+                                </span>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Hạng mục công việc / Quyết định</th>
+                                        <th style="text-align:center;">Giám đốc Dự án (PM)</th>
+                                        <th style="text-align:center;">Trưởng khoa Tiếp nhận / BS</th>
+                                        <th style="text-align:center;">Business Analyst (BA)</th>
+                                        <th style="text-align:center;">Tech Lead / Dev</th>
+                                        <th style="text-align:center;">QA / KTV Xét nghiệm</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="raci-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANE 5: BUDGET -->
+                <div id="pmo-pane-budget" class="pmo-pane">
+                    <div class="kpi-pill-row">
+                        <div class="kpi-pill">
+                            <div class="lbl">TỔNG DỰ TOÁN NGÂN SÁCH</div>
+                            <div class="val" style="color:var(--primary);">485.000.000 ₫</div>
+                        </div>
+                        <div class="kpi-pill">
+                            <div class="lbl">CHI PHÍ CƠ SỞ (BASELINE)</div>
+                            <div class="val">440.000.000 ₫</div>
+                        </div>
+                        <div class="kpi-pill">
+                            <div class="lbl">QUỸ DỰ PHÒNG RỦI RO (10%)</div>
+                            <div class="val" style="color:var(--yellow);">45.000.000 ₫</div>
+                        </div>
+                        <div class="kpi-pill">
+                            <div class="lbl">ĐÃ GIẢI NGÂN ĐẾN TUẦN 6</div>
+                            <div class="val" style="color:var(--green);">182.000.000 ₫ (37.5%)</div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <div>
+                                    <div class="chart-card-title">Phân bổ Ngân sách theo Nhóm hạng mục</div>
+                                    <div class="chart-card-sub">Tỷ trọng chi phí nhân sự, hạ tầng thiết bị và dự phòng</div>
+                                </div>
+                            </div>
+                            <div class="chart-wrapper">
+                                <canvas id="chart-pmo-budget"></canvas>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-bottom:0;">
+                            <div class="card-header">
+                                <div class="card-title">Bảng Chi tiết Dự toán & Giải ngân (ĐVT: VNĐ)</div>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Hạng mục chi phí</th>
+                                            <th>Dự toán</th>
+                                            <th>Đã giải ngân</th>
+                                            <th>Tỷ trọng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="budget-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANE 6: RISK REGISTER -->
+                <div id="pmo-pane-risk" class="pmo-pane">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">⚠️ Sổ Đăng ký & Kiểm soát Rủi ro Dự án (Risk Register)</div>
+                                <span style="font-size:12px; color:var(--text-muted);">Đánh giá theo thang điểm Xác suất (1–5) × Tác động (1–5) = Điểm rủi ro</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" onclick="openRiskModal()">+ Thêm Rủi ro mới</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Mã RR</th>
+                                        <th>Mô tả rủi ro</th>
+                                        <th>Nhóm</th>
+                                        <th style="text-align:center;">XS × TĐ</th>
+                                        <th>Mức độ</th>
+                                        <th>Kế hoạch giảm thiểu & Ứng phó</th>
+                                        <th>Chủ sở hữu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="risk-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal Thêm đăng ký / Khai báo QR -->
+    <div class="modal-backdrop" id="add-reg-modal">
+        <div class="modal-box">
+            <div class="card-header">
+                <div class="card-title">Đăng ký hiến máu & Khai báo y tế QR</div>
+                <button class="btn btn-outline btn-sm" onclick="closeAddRegModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label>Họ và tên</label>
+                <input type="text" id="new-reg-name" class="form-control" placeholder="VD: Hoàng Phương Thảo">
+            </div>
+            <div class="grid-2" style="gap: 12px;">
+                <div class="form-group">
+                    <label>Số CCCD</label>
+                    <input type="text" id="new-reg-cccd" class="form-control" placeholder="00130600xxxx">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="text" id="new-reg-phone" class="form-control" placeholder="09xxxxxxxx">
+                </div>
+            </div>
+            <div class="grid-2" style="gap: 12px;">
+                <div class="form-group">
+                    <label>Nhóm máu (nếu biết)</label>
+                    <select id="new-reg-blood" class="form-control">
+                        <option value="Chưa rõ">Chưa rõ</option>
+                        <option value="O+">O+</option>
+                        <option value="A+">A+</option>
+                        <option value="B+">B+</option>
+                        <option value="AB+">AB+</option>
+                        <option value="O-">O- (Hiếm)</option>
+                        <option value="AB-">AB- (Hiếm)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Khung giờ tiếp nhận</label>
+                    <select id="new-reg-slot" class="form-control">
+                        <option value="09:30 - 11:00">09:30 - 11:00</option>
+                        <option value="13:30 - 15:00">13:30 - 15:00</option>
+                    </select>
+                </div>
+            </div>
+            <div class="qr-checklist">
+                <strong style="display:block; margin-bottom: 6px;">Phiếu khai báo y tế nhanh (QR):</strong>
+                <label><input type="checkbox" id="new-reg-risk"> Có yếu tố nguy cơ (mới dùng kháng sinh / xăm mình / bệnh lý)</label>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+                <button class="btn btn-outline" onclick="closeAddRegModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="saveNewRegistration()">Lưu & Check-in ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nhập kết quả xét nghiệm (Trạm 4) -->
+    <div class="modal-backdrop" id="lab-modal">
+        <div class="modal-box">
+            <div class="card-header">
+                <div class="card-title" id="lab-modal-title">Nhập kết quả xét nghiệm sàng lọc</div>
+                <button class="btn btn-outline btn-sm" onclick="closeLabModal()">✕</button>
+            </div>
+            <input type="hidden" id="lab-bag-code">
+            <div class="grid-2" style="gap: 12px;">
+                <div class="form-group">
+                    <label>HIV (Anti-HIV / Ag-Ab)</label>
+                    <select id="lab-hiv" class="form-control">
+                        <option value="Âm tính">Âm tính</option>
+                        <option value="Dương tính">Dương tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Viêm gan B (HBsAg)</label>
+                    <select id="lab-hbv" class="form-control">
+                        <option value="Âm tính">Âm tính</option>
+                        <option value="Dương tính">Dương tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Viêm gan C (Anti-HCV)</label>
+                    <select id="lab-hcv" class="form-control">
+                        <option value="Âm tính">Âm tính</option>
+                        <option value="Dương tính">Dương tính</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Giang mai (Syphilis)</label>
+                    <select id="lab-syphilis" class="form-control">
+                        <option value="Âm tính">Âm tính</option>
+                        <option value="Dương tính">Dương tính</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
+                <button class="btn btn-outline" onclick="closeLabModal()">Hủy</button>
+                <button class="btn btn-success" onclick="saveLabResult()">Lưu & Cập nhật trạng thái kho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm Rủi ro PMO -->
+    <div class="modal-backdrop" id="risk-modal">
+        <div class="modal-box">
+            <div class="card-header">
+                <div class="card-title">Thêm Rủi ro vào Sổ đăng ký PMO</div>
+                <button class="btn btn-outline btn-sm" onclick="closeRiskModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label>Mô tả rủi ro</label>
+                <input type="text" id="new-risk-desc" class="form-control" placeholder="VD: Mất kết nối Internet tại xe hiến máu lưu động">
+            </div>
+            <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                    <label>Nhóm rủi ro</label>
+                    <select id="new-risk-cat" class="form-control">
+                        <option value="Kỹ thuật & Hạ tầng">Kỹ thuật & Hạ tầng</option>
+                        <option value="An toàn Y tế & Dữ liệu">An toàn Y tế & Dữ liệu</option>
+                        <option value="Vận hành & Nhân sự">Vận hành & Nhân sự</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chủ sở hữu (Risk Owner)</label>
+                    <input type="text" id="new-risk-owner" class="form-control" value="Tech Lead">
+                </div>
+            </div>
+            <div class="grid-2" style="gap:12px;">
+                <div class="form-group">
+                    <label>Xác suất xảy ra (1 - 5)</label>
+                    <select id="new-risk-prob" class="form-control">
+                        <option value="2">2 - Thấp</option>
+                        <option value="3" selected>3 - Trung bình</option>
+                        <option value="4">4 - Cao</option>
+                        <option value="5">5 - Rất cao</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mức độ tác động (1 - 5)</label>
+                    <select id="new-risk-imp" class="form-control">
+                        <option value="3">3 - Trung bình</option>
+                        <option value="4" selected>4 - Nghiêm trọng</option>
+                        <option value="5">5 - Thảm họa</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Biện pháp giảm thiểu & Ứng phó</label>
+                <input type="text" id="new-risk-mit" class="form-control" placeholder="VD: Trang bị bộ phát 4G dự phòng & chế độ lưu đệm Offline">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+                <button class="btn btn-outline" onclick="closeRiskModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="saveNewRisk()">Lưu vào Risk Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tách chế phẩm máu (Trạm 3) -->
+    <div class="modal-backdrop" id="split-modal">
+        <div class="modal-box">
+            <div class="card-header">
+                <div class="card-title">🧬 Điều chế & Tách chế phẩm máu</div>
+                <button class="btn btn-outline btn-sm" onclick="closeSplitModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label>Chọn túi máu gốc (Máu toàn phần)</label>
+                <select id="split-source-bag" class="form-control"></select>
+            </div>
+            <div class="form-group">
+                <label>Chọn các chế phẩm cần tách chiết</label>
+                <div class="qr-checklist">
+                    <label><input type="checkbox" id="split-rbc" checked> Hồng cầu lắng (Ký hiệu -RBC, hạn 35 ngày)</label>
+                    <label><input type="checkbox" id="split-plt" checked> Tiểu cầu đậm đặc (Ký hiệu -PLT, hạn 5 ngày - ưu tiên gấp)</label>
+                    <label><input type="checkbox" id="split-ffp"> Huyết tương tươi đông lạnh (Ký hiệu -FFP, hạn 365 ngày)</label>
+                </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+                <button class="btn btn-outline" onclick="closeSplitModal()">Hủy</button>
+                <button class="btn btn-blue" onclick="executeComponentSplit()">✓ Sinh mã túi thành phẩm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const REFERENCE_DATE = new Date('2026-11-26T00:00:00');
+        const MIN_DAYS_BETWEEN_DONATIONS = 84;
+
+        let systemStats = {
+            registrations: 245,
+            collected: 180,
+            target: 250,
+            deferred: 22
+        };
+
+        let bloodStock = {
+            'O+': 85,
+            'A+': 42,
+            'B+': 38,
+            'AB+': 12,
+            'O-': 2,
+            'AB-': 1
+        };
+
+        let auditLogs = [
+            { time: '08:15', actor: 'Trưởng đoàn', action: 'Mở đợt hiến máu ĐH Quốc Gia Hà Nội (Chỉ tiêu 250 túi)' },
+            { time: '09:42', actor: 'KTV Xét nghiệm', action: 'Chuyển túi VN26110031 sang Cách ly do dương tính HBV' },
+            { time: '11:05', actor: 'Thủ kho', action: 'Cảnh báo nhóm máu O- chỉ còn 2 túi sẵn sàng' }
+        ];
+
+        let currentSelectedCCCD = '001098004521';
+        let currentDonorEligibleByDays = true;
+        let currentDonorHasQRRisk = false;
+
+        function addAuditLog(actor, action) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            auditLogs.unshift({ time: `${hh}:${mm}`, actor, action });
+            renderAuditLogs();
+        renderStation3();
+        }
+
+        function renderAuditLogs() {
+            const box = document.getElementById('audit-log-box');
+            box.innerHTML = auditLogs.slice(0, 8).map(log => `
+                <div class="audit-row">
+                    <div><strong>[${log.actor}]</strong> ${log.action}</div>
+                    <span style="color: var(--text-muted); white-space: nowrap;">${log.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function changeRole() {
+            const role = document.getElementById('role-switcher').value;
+            showToast(`Đã chuyển sang vai trò: ${role}`);
+            addAuditLog('Hệ thống', `Chuyển phiên làm việc sang vai trò "${role}"`);
+        }
+
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            const titles = {
+                'dashboard': 'Bảng điều khiển Tổng quan & Danh sách Đăng ký',
+                'donor': 'Tiếp nhận & Khám sàng lọc (Trạm 1 & Trạm 2)',
+                'inventory': 'Xét nghiệm sàng lọc & Quản lý Kho máu (Trạm 4 & Trạm 5)',
+                'emergency': 'Điều phối Yêu cầu Khẩn cấp & Ghép người hiến',
+                'reports': 'Báo cáo Điều hành & Biểu đồ Số liệu Động (Executive Analytics)',
+                'pmo': 'Hồ sơ Quản trị Dự án (PMO): Scope, WBS 3 Cấp, Gantt 14 Tuần, RACI & Rủi ro'
+            };
+            document.getElementById('topbar-title').innerText = titles[tabId];
+            if (tabId === 'reports') {
+                updateExecutiveCharts();
+            } else if (tabId === 'dashboard') {
+                updateDashboardCharts();
+            } else if (tabId === 'pmo') {
+                initPMOModule();
+            }
+        }
+
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.borderLeftColor = isError ? '#dc2626' : '#16a34a';
+            toast.style.display = 'block';
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        }
+
+        function calcDaysSince(isoDateStr) {
+            if (!isoDateStr) return null;
+            const d = new Date(isoDateStr + 'T00:00:00');
+            return Math.floor((REFERENCE_DATE - d) / (1000 * 60 * 60 * 24));
+        }
+
+        function updateDashboard() {
+            const readyBagsCount = bagsData.filter(b => b.status === 'ready' || b.status === 'expiring').length;
+            const quarantineCount = bagsData.filter(b => b.status === 'quarantine').length;
+            const expiringCount = bagsData.filter(b => b.status === 'expiring').length;
+
+            document.getElementById('stat-reg').innerText = systemStats.registrations;
+            document.getElementById('stat-collected').innerText = `${systemStats.collected} / ${systemStats.target}`;
+            const pct = ((systemStats.collected / systemStats.target) * 100).toFixed(1);
+            document.getElementById('stat-collected-pct').innerText = `Đạt ${pct}% chỉ tiêu ngày hội`;
+            document.getElementById('stat-deferred').innerText = systemStats.deferred;
+            document.getElementById('stat-ready').innerText = readyBagsCount;
+
+            // Render blood group stock boxes
+            const grid = document.getElementById('blood-stock-grid');
+            grid.innerHTML = Object.entries(bloodStock).map(([group, count]) => {
+                let cls = '';
+                let statusText = '● An toàn';
+                let statusColor = 'var(--green)';
+                if (count <= 3) {
+                    cls = 'critical';
+                    statusText = '⚠ CẢNH BÁO THIẾU';
+                    statusColor = 'var(--red)';
+                } else if (count <= 15) {
+                    cls = 'warning';
+                    statusText = '▲ Mức trung bình';
+                    statusColor = 'var(--yellow)';
+                }
+                return `
+                    <div class="blood-box ${cls}">
+                        <div class="blood-type">${group}</div>
+                        <div class="blood-count">${count} túi</div>
+                        <div class="blood-status" style="color: ${statusColor};">${statusText}</div>
+                    </div>
+                `;
+            }).join('');
+
+            updateDashboardCharts();
+
+            // Render dynamic alerts
+            const alertsBox = document.getElementById('dynamic-alerts');
+            alertsBox.innerHTML = `
+                <div class="alert-item alert-red">
+                    <div><strong>[ĐỎ - CÁCH LY]</strong> Đang có <strong>${quarantineCount} túi máu</strong> dương tính / không đạt chuẩn → Hệ thống khóa xuất kho tự động.</div>
+                    <button class="btn btn-primary btn-sm" onclick="switchTab('inventory', document.querySelectorAll('.nav-item')[2])">Kiểm tra</button>
+                </div>
+                <div class="alert-item alert-yellow">
+                    <div><strong>[VÀNG - HẠN DÙNG]</strong> Có <strong>${expiringCount} túi</strong> trong danh sách theo dõi sắp hết hạn → Ưu tiên điều phối sớm.</div>
+                    <button class="btn btn-outline btn-sm" onclick="switchTab('inventory', document.querySelectorAll('.nav-item')[2])">Xem kho</button>
+                </div>
+            `;
+        }
+
+        // Registrations Data
+        let registrationsData = [
+            {
+                id: 'DK-041',
+                name: 'Nguyễn Văn An',
+                genderAge: 'Nam, 28t',
+                cccd: '001098004521',
+                phone: '0912.345.678',
+                blood: 'O+',
+                slot: '08:00 - 09:30',
+                lastDonationISO: '2026-05-10',
+                hasQRRisk: false,
+                qrNote: '✓ Không yếu tố nguy cơ',
+                status: 'WAITING',
+                donations: 4,
+                distanceKm: 2.1
+            },
+            {
+                id: 'DK-042',
+                name: 'Trần Thị Minh Thư',
+                genderAge: 'Nữ, 22t',
+                cccd: '001204009988',
+                phone: '0987.654.321',
+                blood: 'A+',
+                slot: '08:00 - 09:30',
+                lastDonationISO: '2026-10-15',
+                hasQRRisk: false,
+                qrNote: '✓ Không yếu tố nguy cơ',
+                status: 'INELIGIBLE',
+                donations: 2,
+                distanceKm: 3.4
+            },
+            {
+                id: 'DK-043',
+                name: 'Lê Hoàng Nam',
+                genderAge: 'Nam, 31t',
+                cccd: '001095007712',
+                phone: '0904.112.233',
+                blood: 'O-',
+                slot: '09:30 - 11:00',
+                lastDonationISO: '2026-04-02',
+                hasQRRisk: false,
+                qrNote: '✓ Không yếu tố nguy cơ',
+                status: 'CHECKED_IN',
+                donations: 6,
+                distanceKm: 1.8
+            },
+            {
+                id: 'DK-044',
+                name: 'Phạm Quỳnh Anh',
+                genderAge: 'Nữ, 20t',
+                cccd: '001306001122',
+                phone: '0936.889.900',
+                blood: 'B+',
+                slot: '09:30 - 11:00',
+                lastDonationISO: null,
+                hasQRRisk: true,
+                qrNote: '⚠ Khai báo: Mới dùng kháng sinh 5 ngày trước',
+                status: 'WAITING',
+                donations: 0,
+                distanceKm: 4.0
+            },
+            {
+                id: 'DK-045',
+                name: 'Đỗ Mạnh Hùng',
+                genderAge: 'Nam, 25t',
+                cccd: '001201005544',
+                phone: '0977.223.344',
+                blood: 'O-',
+                slot: '13:30 - 15:00',
+                lastDonationISO: '2026-06-12',
+                hasQRRisk: false,
+                qrNote: '✓ Không yếu tố nguy cơ',
+                status: 'APPROVED',
+                donations: 3,
+                distanceKm: 2.9
+            },
+            {
+                id: 'DK-046',
+                name: 'Vũ Thị Hồng Hạnh',
+                genderAge: 'Nữ, 27t',
+                cccd: '001199006633',
+                phone: '0918.556.677',
+                blood: 'AB-',
+                slot: '13:30 - 15:00',
+                lastDonationISO: '2026-03-20',
+                hasQRRisk: false,
+                qrNote: '✓ Không yếu tố nguy cơ',
+                status: 'WAITING',
+                donations: 5,
+                distanceKm: 2.2
+            }
+        ];
+
+        function renderRegistrations(list) {
+            const tbody = document.getElementById('reg-table-body');
+            tbody.innerHTML = '';
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 20px;">Không tìm thấy lượt đăng ký phù hợp.</td></tr>';
+                return;
+            }
+
+            list.forEach(item => {
+                const days = calcDaysSince(item.lastDonationISO);
+                const enough84 = (days === null) || (days >= MIN_DAYS_BETWEEN_DONATIONS);
+
+                let condHtml = '';
+                if (!enough84) {
+                    const rem = MIN_DAYS_BETWEEN_DONATIONS - days;
+                    condHtml = `<span style="color: var(--red); font-weight: 600;">✕ Mới ${days} ngày (Còn ${rem}d)</span>`;
+                } else if (item.hasQRRisk) {
+                    condHtml = `<span style="color: var(--red); font-weight: 600;">${item.qrNote}</span>`;
+                } else {
+                    condHtml = `<span style="color: var(--green); font-weight: 600;">✓ Đủ 84d • ${item.qrNote.replace('✓ ', '')}</span>`;
+                }
+
+                let statusBadge = '';
+                let actionBtn = '';
+
+                if (item.status === 'WAITING') {
+                    statusBadge = '<span class="badge badge-gray">Chờ Check-in</span>';
+                    actionBtn = `<button class="btn btn-blue btn-sm" onclick="checkInDonor('${item.id}')">✓ Check-in</button>`;
+                } else if (item.status === 'CHECKED_IN') {
+                    statusBadge = '<span class="badge badge-blue">Đã Check-in</span>';
+                    actionBtn = `<button class="btn btn-primary btn-sm" onclick="sendToScreening('${item.id}')">→ Trạm khám</button>`;
+                } else if (item.status === 'APPROVED') {
+                    statusBadge = '<span class="badge badge-green">Đã duyệt lấy máu</span>';
+                    actionBtn = `<span style="font-size: 12px; color: var(--green);">✓ Hoàn tất</span>`;
+                } else {
+                    statusBadge = '<span class="badge badge-red">Không đủ ĐK / Hoãn</span>';
+                    actionBtn = `<button class="btn btn-outline btn-sm" onclick="sendToScreening('${item.id}')">Xem</button>`;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.id}</strong></td>
+                        <td><strong>${item.name}</strong><br><small style="color:var(--text-muted);">${item.genderAge}</small></td>
+                        <td>${item.cccd}<br><small style="color:var(--text-muted);">${item.phone}</small></td>
+                        <td><strong style="color: var(--primary);">${item.blood}</strong></td>
+                        <td>${item.slot}</td>
+                        <td>${condHtml}</td>
+                        <td>${statusBadge}</td>
+                        <td>${actionBtn}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function filterRegistrations() {
+            const q = document.getElementById('reg-search').value.toLowerCase().trim();
+            const st = document.getElementById('reg-status-filter').value;
+            const sl = document.getElementById('reg-slot-filter').value;
+
+            const filtered = registrationsData.filter(item => {
+                const matchText = item.name.toLowerCase().includes(q) ||
+                                  item.cccd.includes(q) ||
+                                  item.phone.includes(q) ||
+                                  item.id.toLowerCase().includes(q);
+                const matchStatus = (st === 'ALL') || (item.status === st);
+                const matchSlot = (sl === 'ALL') || (item.slot === sl);
+                return matchText && matchStatus && matchSlot;
+            });
+
+            renderRegistrations(filtered);
+        }
+
+        function checkInDonor(regId) {
+            const idx = registrationsData.findIndex(r => r.id === regId);
+            if (idx !== -1) {
+                registrationsData[idx].status = 'CHECKED_IN';
+                filterRegistrations();
+                addAuditLog('Tiếp đón', `Check-in cho người hiến ${registrationsData[idx].name} (${regId})`);
+                showToast(`Đã Check-in cho ${registrationsData[idx].name} (${regId})!`);
+            }
+        }
+
+        function loadDonorIntoStation(donorObj) {
+            currentSelectedCCCD = donorObj.cccd;
+            document.getElementById('cccd-input').value = donorObj.cccd;
+
+            const days = calcDaysSince(donorObj.lastDonationISO);
+            currentDonorEligibleByDays = (days === null) || (days >= MIN_DAYS_BETWEEN_DONATIONS);
+            currentDonorHasQRRisk = Boolean(donorObj.hasQRRisk);
+
+            document.getElementById('chk-med-1').checked = currentDonorHasQRRisk;
+            document.getElementById('chk-med-2').checked = false;
+
+            const daysText = days === null
+                ? 'Chưa từng hiến máu trước đây'
+                : `${donorObj.lastDonationISO} (Cách đây ${days} ngày)`;
+
+            const badgeClass = currentDonorEligibleByDays ? 'badge-green' : 'badge-red';
+            const eligText = currentDonorEligibleByDays
+                ? 'ĐỦ ĐIỀU KIỆN KHOẢNG CÁCH ≥ 84 NGÀY'
+                : `CHƯA ĐỦ 84 NGÀY (Còn thiếu ${MIN_DAYS_BETWEEN_DONATIONS - days} ngày)`;
+
+            document.getElementById('donor-profile-box').innerHTML = `
+                <strong>Họ tên:</strong> ${donorObj.name} (${donorObj.genderAge})<br>
+                <strong>CCCD:</strong> ${donorObj.cccd} | <strong>Nhóm máu:</strong> ${donorObj.blood} (Đã hiến ${donorObj.donations} lần)<br>
+                <strong>Lần hiến gần nhất:</strong> ${daysText}<br>
+                <strong>Kiểm tra 84 ngày:</strong> <span class="badge ${badgeClass}">${eligText}</span><br>
+                <strong>Khai báo y tế QR:</strong> <span style="font-weight: 600;">${donorObj.qrNote}</span>
+            `;
+
+            document.getElementById('barcode-result').style.display = 'none';
+            evaluateScreeningGate();
+        }
+
+        function evaluateScreeningGate() {
+            const weight = parseFloat(document.getElementById('scr-weight').value) || 0;
+            const hb = parseFloat(document.getElementById('scr-hb').value) || 0;
+            const med1 = document.getElementById('chk-med-1').checked;
+            const med2 = document.getElementById('chk-med-2').checked;
+
+            const reasons = [];
+            if (!currentDonorEligibleByDays) reasons.push('Chưa đủ 84 ngày nghỉ giữa 2 lần hiến');
+            if (med1 || med2) reasons.push('Có yếu tố nguy cơ trong khai báo y tế');
+            if (weight < 42) reasons.push('Cân nặng < 42 kg');
+            if (hb < 120) reasons.push('Huyết sắc tố Hb < 120 g/L');
+
+            const warnBox = document.getElementById('gate-warning');
+            const btnApprove = document.getElementById('btn-approve-scr');
+
+            if (reasons.length > 0) {
+                warnBox.style.display = 'block';
+                warnBox.innerHTML = '⛔ KHÓA DUYỆT LẤY MÁU TỰ ĐỘNG: ' + reasons.join(' • ');
+                btnApprove.disabled = true;
+            } else {
+                warnBox.style.display = 'none';
+                btnApprove.disabled = false;
+            }
+        }
+
+        function sendToScreening(regId) {
+            const donor = registrationsData.find(r => r.id === regId);
+            if (!donor) return;
+            loadDonorIntoStation(donor);
+            switchTab('donor', document.querySelectorAll('.nav-item')[1]);
+            showToast(`Đã chuyển hồ sơ ${donor.name} sang Trạm khám sàng lọc.`);
+        }
+
+        function setDemoDonor(cccd) {
+            document.getElementById('cccd-input').value = cccd;
+            checkDonorEligibility();
+        }
+
+        function checkDonorEligibility() {
+            const cccd = document.getElementById('cccd-input').value.trim();
+            const found = registrationsData.find(r => r.cccd === cccd || r.phone === cccd);
+            if (found) {
+                loadDonorIntoStation(found);
+                if (!currentDonorEligibleByDays) {
+                    showToast('Cảnh báo: Chưa đủ 84 ngày kể từ lần hiến gần nhất!', true);
+                } else if (currentDonorHasQRRisk) {
+                    showToast('Cảnh báo: Người hiến có yếu tố nguy cơ khai báo y tế!', true);
+                } else {
+                    showToast('Đã tải hồ sơ người hiến hợp lệ.');
+                }
+            } else {
+                loadDonorIntoStation({
+                    name: 'Người hiến mới',
+                    genderAge: 'Chưa cập nhật',
+                    cccd: cccd || '001306000001',
+                    blood: 'Chưa rõ',
+                    lastDonationISO: null,
+                    hasQRRisk: false,
+                    qrNote: '✓ Chưa có tiền sử hiến máu',
+                    donations: 0
+                });
+                showToast('Đã tạo hồ sơ tra cứu cho người hiến mới.');
+            }
+        }
+
+        // Modal Add Registration
+        function openAddRegModal() {
+            document.getElementById('add-reg-modal').style.display = 'flex';
+        }
+
+        function closeAddRegModal() {
+            document.getElementById('add-reg-modal').style.display = 'none';
+        }
+
+        let regCounter = 46;
+        function saveNewRegistration() {
+            const name = document.getElementById('new-reg-name').value.trim();
+            const cccd = document.getElementById('new-reg-cccd').value.trim();
+            const phone = document.getElementById('new-reg-phone').value.trim();
+            const blood = document.getElementById('new-reg-blood').value;
+            const slot = document.getElementById('new-reg-slot').value;
+            const hasRisk = document.getElementById('new-reg-risk').checked;
+
+            if (!name || !cccd) {
+                showToast('Vui lòng nhập đầy đủ Họ tên và Số CCCD!', true);
+                return;
+            }
+
+            regCounter++;
+            const newId = 'DK-0' + regCounter;
+            registrationsData.unshift({
+                id: newId,
+                name,
+                genderAge: 'Đăng ký tại chỗ',
+                cccd,
+                phone: phone || '09xx.xxx.xxx',
+                blood,
+                slot,
+                lastDonationISO: null,
+                hasQRRisk: hasRisk,
+                qrNote: hasRisk ? '⚠ Khai báo: Có yếu tố nguy cơ' : '✓ Không yếu tố nguy cơ',
+                status: 'CHECKED_IN',
+                donations: 0,
+                distanceKm: 3.0
+            });
+
+            systemStats.registrations += 1;
+            updateDashboard();
+            updateLiveScoreBadge();
+            saveStateToStorage();
+            filterRegistrations();
+            closeAddRegModal();
+            addAuditLog('Tiếp đón', `Thêm đăng ký & Check-in cho ${name} (${newId})`);
+            showToast(`Đã thêm và Check-in cho ${name} (${newId})!`);
+        }
+
+        function exportRegistrationCSV() {
+            const rows = [
+                ['MaDK', 'HoTen', 'CCCD', 'SDT', 'NhomMau', 'KhungGio', 'TrangThai'],
+                ...registrationsData.map(r => [r.id, r.name, r.cccd, r.phone, r.blood, r.slot, r.status])
+            ];
+            const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'LifeLink_DanhSachDangKy_26112026.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Đã tải xuống file CSV danh sách đăng ký!');
+        }
+
+        // Screening Approval & Barcode Generation
+        let bagCounter = 45;
+        function approveScreening() {
+            const weight = parseFloat(document.getElementById('scr-weight').value);
+            const hb = parseFloat(document.getElementById('scr-hb').value);
+            const vol = document.getElementById('scr-vol').value;
+
+            if (!currentDonorEligibleByDays || currentDonorHasQRRisk || document.getElementById('chk-med-1').checked || document.getElementById('chk-med-2').checked || weight < 42 || hb < 120) {
+                evaluateScreeningGate();
+                showToast('Không thể duyệt: Hồ sơ chưa đạt điều kiện an toàn!', true);
+                return;
+            }
+
+            bagCounter++;
+            const newBarcode = 'VN261100' + bagCounter;
+            const resBox = document.getElementById('barcode-result');
+            resBox.style.display = 'block';
+            resBox.style.background = '#dcfce7';
+            resBox.style.color = '#14532d';
+            resBox.innerHTML = `
+                <strong>✓ ĐÃ DUYỆT LẤY MÁU (${vol})!</strong><br>
+                Đã sinh bộ 03 tem mã vạch đồng bộ: <strong>${newBarcode}</strong> (Phiếu khám, ống mẫu xét nghiệm & túi máu).
+            `;
+
+            const regIdx = registrationsData.findIndex(r => r.cccd === currentSelectedCCCD);
+            let donorBlood = 'O+';
+            let donorName = 'Người hiến';
+            if (regIdx !== -1) {
+                registrationsData[regIdx].status = 'APPROVED';
+                registrationsData[regIdx].lastDonationISO = '2026-11-26';
+                donorName = registrationsData[regIdx].name;
+                if (registrationsData[regIdx].blood !== 'Chưa rõ') {
+                    donorBlood = registrationsData[regIdx].blood;
+                }
+                filterRegistrations();
+            }
+
+            systemStats.collected += 1;
+            bagsData.unshift({
+                code: newBarcode,
+                blood: donorBlood,
+                type: 'Máu toàn phần ' + vol,
+                expiry: '31/12/2026',
+                lab: 'CHỜ KQ',
+                status: 'locked'
+            });
+
+            renderBags(bagsData);
+            updateDashboard();
+            addAuditLog('Bác sĩ sàng lọc', `Duyệt lấy máu ${vol} cho ${donorName}, cấp mã túi ${newBarcode}`);
+            showToast(`Đã duyệt & cấp mã túi ${newBarcode}. Túi đang ở trạng thái Chờ xét nghiệm.`);
+        }
+
+        function deferScreening() {
+            const resBox = document.getElementById('barcode-result');
+            resBox.style.display = 'block';
+            resBox.style.background = '#fee2e2';
+            resBox.style.color = '#991b1b';
+            resBox.innerHTML = '<strong>✕ ĐÃ GHI NHẬN TẠM HOÃN:</strong> Hồ sơ đã được chuyển sang trạng thái Tạm hoãn và ghi nhận lý do.';
+
+            const regIdx = registrationsData.findIndex(r => r.cccd === currentSelectedCCCD);
+            if (regIdx !== -1) {
+                registrationsData[regIdx].status = 'INELIGIBLE';
+                filterRegistrations();
+            }
+
+            systemStats.deferred += 1;
+            updateDashboard();
+            addAuditLog('Bác sĩ sàng lọc', `Tạm hoãn lượt hiến máu cho CCCD ${currentSelectedCCCD}`);
+            showToast('Đã cập nhật trạng thái Tạm hoãn.', true);
+        }
+
+        // Blood Inventory & Lab Testing (Trạm 4 & 5)
+        let bagsData = [
+            { code: 'VN26110042', blood: 'O+', type: 'Hồng cầu lắng 350ml', expiry: '05/01/2027', lab: 'ĐẠT 4/4', status: 'ready' },
+            { code: 'VN26110043', blood: 'A+', type: 'Tiểu cầu 250ml', expiry: '29/11/2026', lab: 'ĐẠT 4/4', status: 'expiring' },
+            { code: 'VN26110044', blood: 'B+', type: 'Máu toàn phần 350ml', expiry: '31/12/2026', lab: 'CHỜ KQ', status: 'locked' },
+            { code: 'VN26110031', blood: 'O+', type: 'Máu toàn phần 350ml', expiry: '30/12/2026', lab: 'DƯƠNG TÍNH (HBV)', status: 'quarantine' },
+            { code: 'VN26110028', blood: 'O-', type: 'Hồng cầu lắng 350ml', expiry: '02/01/2027', lab: 'ĐẠT 4/4', status: 'ready' }
+        ];
+
+        function renderBags(list) {
+            const tbody = document.getElementById('bag-table-body');
+            tbody.innerHTML = '';
+            list.forEach(bag => {
+                let statusBadge = '';
+                let labBadge = '';
+                let checkboxHtml = '';
+
+                if (bag.status === 'ready') {
+                    statusBadge = '<span class="badge badge-green">Sẵn sàng xuất</span>';
+                    labBadge = '<span class="badge badge-green">✓ ĐẠT 4/4</span>';
+                    checkboxHtml = `<input type="checkbox" class="bag-chk" value="${bag.code}">`;
+                } else if (bag.status === 'expiring') {
+                    statusBadge = '<span class="badge badge-yellow">Sắp hết hạn (3 ngày)</span>';
+                    labBadge = '<span class="badge badge-green">✓ ĐẠT 4/4</span>';
+                    checkboxHtml = `<input type="checkbox" class="bag-chk" value="${bag.code}">`;
+                } else if (bag.status === 'locked') {
+                    statusBadge = '<span class="badge badge-yellow">🔒 Khóa xuất (Chờ XN)</span>';
+                    labBadge = '<span class="badge badge-yellow">⏳ CHỜ KQ</span>';
+                    checkboxHtml = `<input type="checkbox" disabled title="Khóa an toàn: Chưa đủ 4 xét nghiệm âm tính">`;
+                } else {
+                    statusBadge = '<span class="badge badge-red">⛔ Cách ly / Chờ hủy</span>';
+                    labBadge = `<span class="badge badge-red">⚠ ${bag.lab}</span>`;
+                    checkboxHtml = `<input type="checkbox" disabled title="Túi máu không đạt chuẩn">`;
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${checkboxHtml}</td>
+                        <td><strong>${bag.code}</strong></td>
+                        <td><strong style="color: var(--primary);">${bag.blood}</strong></td>
+                        <td>${bag.type}</td>
+                        <td>${bag.expiry}</td>
+                        <td>${labBadge}</td>
+                        <td>${statusBadge}</td>
+                        <td><button class="btn btn-outline btn-sm" onclick="openLabModal('${bag.code}')">🧪 Nhập KQ XN</button></td>
+                    </tr>
+                `;
+            });
+        }
+
+        function openLabModal(code) {
+            document.getElementById('lab-bag-code').value = code;
+            document.getElementById('lab-modal-title').innerText = `Nhập kết quả xét nghiệm - Túi ${code}`;
+            document.getElementById('lab-hiv').value = 'Âm tính';
+            document.getElementById('lab-hbv').value = 'Âm tính';
+            document.getElementById('lab-hcv').value = 'Âm tính';
+            document.getElementById('lab-syphilis').value = 'Âm tính';
+            document.getElementById('lab-modal').style.display = 'flex';
+        }
+
+        function closeLabModal() {
+            document.getElementById('lab-modal').style.display = 'none';
+        }
+
+        function saveLabResult() {
+            const code = document.getElementById('lab-bag-code').value;
+            const hiv = document.getElementById('lab-hiv').value;
+            const hbv = document.getElementById('lab-hbv').value;
+            const hcv = document.getElementById('lab-hcv').value;
+            const syph = document.getElementById('lab-syphilis').value;
+
+            const positives = [];
+            if (hiv === 'Dương tính') positives.push('HIV');
+            if (hbv === 'Dương tính') positives.push('HBV');
+            if (hcv === 'Dương tính') positives.push('HCV');
+            if (syph === 'Dương tính') positives.push('Giang mai');
+
+            const idx = bagsData.findIndex(b => b.code === code);
+            if (idx === -1) return;
+
+            const prevStatus = bagsData[idx].status;
+            const bagBlood = bagsData[idx].blood;
+
+            if (positives.length === 0) {
+                bagsData[idx].lab = 'ĐẠT 4/4';
+                bagsData[idx].status = 'ready';
+                if (prevStatus !== 'ready' && prevStatus !== 'expiring' && bloodStock[bagBlood] !== undefined) {
+                    bloodStock[bagBlood] += 1;
+                }
+                addAuditLog('KTV Xét nghiệm', `Túi ${code} đạt 4/4 xét nghiệm âm tính → Mở khóa xuất kho`);
+                showToast(`Túi ${code} đạt 4/4 xét nghiệm âm tính — Đã mở khóa sẵn sàng xuất kho!`);
+            } else {
+                bagsData[idx].lab = `DƯƠNG TÍNH (${positives.join(', ')})`;
+                bagsData[idx].status = 'quarantine';
+                if ((prevStatus === 'ready' || prevStatus === 'expiring') && bloodStock[bagBlood] !== undefined && bloodStock[bagBlood] > 0) {
+                    bloodStock[bagBlood] -= 1;
+                }
+                addAuditLog('KTV Xét nghiệm', `Cảnh báo dương tính (${positives.join(', ')}) tại túi ${code} → Chuyển Cách ly`);
+                showToast(`Cảnh báo: Túi ${code} dương tính (${positives.join(', ')}) — Đã chuyển sang Cách ly!`, true);
+            }
+
+            closeLabModal();
+            renderBags(bagsData);
+            updateDashboard();
+        }
+
+        function filterBags() {
+            const q = document.getElementById('barcode-search').value.toUpperCase().trim();
+            const filtered = bagsData.filter(b => b.code.includes(q) || b.blood.toUpperCase().includes(q));
+            renderBags(filtered);
+        }
+
+        function exportSelectedBags() {
+            const checkedCodes = Array.from(document.querySelectorAll('.bag-chk:checked')).map(el => el.value);
+            if (checkedCodes.length === 0) {
+                showToast('Vui lòng chọn ít nhất 1 túi máu đã đạt xét nghiệm (Sẵn sàng xuất)!', true);
+                return;
+            }
+
+            checkedCodes.forEach(code => {
+                const bag = bagsData.find(b => b.code === code);
+                if (bag && bloodStock[bag.blood] !== undefined && bloodStock[bag.blood] > 0) {
+                    bloodStock[bag.blood] -= 1;
+                }
+            });
+
+            bagsData = bagsData.filter(b => !checkedCodes.includes(b.code));
+            renderBags(bagsData);
+            updateDashboard();
+            addAuditLog('Thủ kho', `Xuất kho ${checkedCodes.length} túi máu (${checkedCodes.join(', ')})`);
+            showToast(`Đã tạo phiếu xuất kho thành công cho ${checkedCodes.length} túi máu!`);
+        }
+
+        // Emergency Matching
+        const extraDonorsPool = [
+            { name: 'Trần Quốc Bảo', phone: '0915.667.889', blood: 'O-', lastDonationISO: '2026-03-10', hasQRRisk: false, donations: 7, distanceKm: 2.7 },
+            { name: 'Nguyễn Thu Hà', phone: '0983.445.112', blood: 'AB-', lastDonationISO: '2026-04-20', hasQRRisk: false, donations: 4, distanceKm: 3.8 },
+            { name: 'Phạm Đức Anh', phone: '0909.221.665', blood: 'O+', lastDonationISO: '2026-05-01', hasQRRisk: false, donations: 5, distanceKm: 1.5 },
+            { name: 'Hoàng Gia Huy', phone: '0974.882.310', blood: 'A+', lastDonationISO: '2026-02-18', hasQRRisk: false, donations: 3, distanceKm: 2.3 },
+            { name: 'Ngô Phương Linh', phone: '0932.771.904', blood: 'B+', lastDonationISO: '2026-06-05', hasQRRisk: false, donations: 2, distanceKm: 4.1 }
+        ];
+
+        function runEmergencyMatch() {
+            const blood = document.getElementById('em-blood').value;
+            const hospital = document.getElementById('em-hospital').value;
+            const qty = document.getElementById('em-qty').value;
+            const res = document.getElementById('match-results');
+
+            const combined = [
+                ...registrationsData.map(r => ({
+                    name: r.name,
+                    phone: r.phone,
+                    blood: r.blood,
+                    lastDonationISO: r.lastDonationISO,
+                    hasQRRisk: r.hasQRRisk,
+                    donations: r.donations,
+                    distanceKm: r.distanceKm || 3.0
+                })),
+                ...extraDonorsPool
+            ];
+
+            const matched = combined
+                .filter(d => {
+                    if (d.blood !== blood || d.hasQRRisk) return false;
+                    const days = calcDaysSince(d.lastDonationISO);
+                    return days === null || days >= MIN_DAYS_BETWEEN_DONATIONS;
+                })
+                .sort((a, b) => a.distanceKm - b.distanceKm);
+
+            if (matched.length === 0) {
+                res.innerHTML = `<div class="info-box" style="color: var(--red);">Không tìm thấy người hiến nhóm <strong>${blood}</strong> đủ điều kiện nghỉ ≥ 84 ngày trong bán kính gần.</div>`;
+                return;
+            }
+
+            const rowsHtml = matched.map(d => {
+                const days = calcDaysSince(d.lastDonationISO);
+                const daysLabel = days === null ? 'Người hiến mới' : `Nghỉ ${days} ngày (≥84d)`;
+                return `
+                    <tr>
+                        <td><strong>${d.name}</strong><br><small style="color:var(--text-muted);">${d.phone} • Hiến ${d.donations} lần</small></td>
+                        <td><span class="badge badge-red">${d.blood}</span><br><small style="color:var(--green);">${daysLabel}</small></td>
+                        <td><strong>${d.distanceKm} km</strong></td>
+                        <td><button class="btn btn-primary btn-sm" onclick="dispatchAlert(this, '${d.name}', '${blood}', '${hospital}')">Gửi SMS/Zalo</button></td>
+                    </tr>
+                `;
+            }).join('');
+
+            res.innerHTML = `
+                <div style="margin-bottom: 12px; font-size: 13px; color: var(--green); font-weight: 600;">
+                    ✓ Tìm thấy ${matched.length} người hiến nhóm ${blood} đủ điều kiện (≥ 84 ngày) cho yêu cầu ${qty} đơn vị tại ${hospital}:
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Người hiến</th>
+                                <th>Nhóm & Điều kiện</th>
+                                <th>Khoảng cách</th>
+                                <th>Phản hồi</th>
+                            </tr>
+                        </thead>
+                        <tbody>${rowsHtml}</tbody>
+                    </table>
+                </div>
+            `;
+
+            addAuditLog('Điều phối', `Ghép ${matched.length} người hiến nhóm ${blood} cho ${hospital}`);
+            showToast(`Đã ghép ${matched.length} người hiến nhóm ${blood} phù hợp!`);
+        }
+
+        function dispatchAlert(btn, name, blood, hospital) {
+            btn.innerText = '✓ Đã gửi SMS/Zalo';
+            btn.disabled = true;
+            addAuditLog('Điều phối', `Gửi cảnh báo khẩn cấp nhóm ${blood} tới ${name} (${hospital})`);
+            showToast(`Đã gửi thông báo khẩn cấp tới ${name}!`);
+        }
+
+        // ==========================================
+        // DYNAMIC CHARTS & EXECUTIVE REPORTING ENGINE
+        // ==========================================
+        let chartsRegistry = {};
+
+        function destroyChartIfExists(id) {
+            if (chartsRegistry[id]) {
+                chartsRegistry[id].destroy();
+                delete chartsRegistry[id];
+            }
+        }
+
+        function updateDashboardCharts() {
+            if (typeof Chart === 'undefined') return;
+
+            // 1. Hourly intake chart (reflects live collected count)
+            const baseCollected = 180;
+            const deltaCollected = Math.max(0, systemStats.collected - baseCollected);
+            const hourlyLabels = ['07:30', '08:30', '09:30', '10:30', '11:30', '13:30', '14:30', '15:30'];
+            const hourlyActual = [18, 45, 78, 112, 138, 154, 170, 180 + deltaCollected];
+            const hourlyTarget = [25, 60, 95, 130, 160, 190, 220, 250];
+
+            const ctxHourly = document.getElementById('chart-hourly-intake');
+            if (ctxHourly) {
+                destroyChartIfExists('hourly');
+                chartsRegistry['hourly'] = new Chart(ctxHourly, {
+                    type: 'line',
+                    data: {
+                        labels: hourlyLabels,
+                        datasets: [
+                            {
+                                label: 'Thực tế tiếp nhận (túi)',
+                                data: hourlyActual,
+                                borderColor: '#dc2626',
+                                backgroundColor: 'rgba(220, 38, 38, 0.12)',
+                                borderWidth: 2.5,
+                                fill: true,
+                                tension: 0.35,
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Tiến độ mục tiêu (túi)',
+                                data: hourlyTarget,
+                                borderColor: '#64748b',
+                                borderDash: [5, 5],
+                                borderWidth: 2,
+                                fill: false,
+                                tension: 0.2,
+                                pointRadius: 0
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+
+            // 2. Blood Stock vs Safe Threshold Bar Chart
+            const ctxStock = document.getElementById('chart-blood-stock');
+            if (ctxStock) {
+                destroyChartIfExists('stock');
+                const groups = Object.keys(bloodStock);
+                const values = Object.values(bloodStock);
+                const minThresholds = [40, 25, 25, 10, 5, 5];
+                const barColors = values.map((v, i) => v < minThresholds[i] ? '#dc2626' : '#16a34a');
+
+                chartsRegistry['stock'] = new Chart(ctxStock, {
+                    type: 'bar',
+                    data: {
+                        labels: groups,
+                        datasets: [
+                            {
+                                label: 'Tồn kho sẵn sàng (túi)',
+                                data: values,
+                                backgroundColor: barColors,
+                                borderRadius: 5
+                            },
+                            {
+                                label: 'Ngưỡng an toàn tối thiểu',
+                                data: minThresholds,
+                                backgroundColor: 'rgba(37, 99, 235, 0.25)',
+                                borderColor: '#2563eb',
+                                borderWidth: 1,
+                                borderRadius: 5
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                        },
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: '#f1f5f9' } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function updateExecutiveCharts() {
+            if (typeof Chart === 'undefined') return;
+            const period = document.getElementById('report-period') ? document.getElementById('report-period').value : 'today';
+            const station = document.getElementById('report-station') ? document.getElementById('report-station').value : 'ALL';
+
+            const mult = period === 'today' ? 1 : (period === 'week' ? 6 : 24);
+            const stFactor = station === 'ALL' ? 1 : (station === 'VNU' ? 0.68 : 0.32);
+
+            const regVal = Math.round(systemStats.registrations * mult * stFactor);
+            const checkinVal = Math.round(regVal * 0.88);
+            const collectedVal = Math.round(systemStats.collected * mult * stFactor);
+            const targetVal = Math.round(systemStats.target * mult * stFactor);
+            const deferredVal = Math.round(systemStats.deferred * mult * stFactor);
+            const quarantineVal = Math.max(1, Math.round(bagsData.filter(b => b.status === 'quarantine').length * mult * stFactor));
+            const safeStockVal = Math.max(0, collectedVal - quarantineVal);
+
+            const targetPct = ((collectedVal / Math.max(1, targetVal)) * 100).toFixed(1);
+            const passPct = ((collectedVal / Math.max(1, checkinVal)) * 100).toFixed(1);
+            const safePct = ((safeStockVal / Math.max(1, collectedVal)) * 100).toFixed(1);
+
+            document.getElementById('rep-kpi-target').innerText = `${targetPct}%`;
+            document.getElementById('rep-kpi-pass').innerText = `${passPct}%`;
+            document.getElementById('rep-kpi-safe').innerText = `${safePct}%`;
+            document.getElementById('rep-kpi-time').innerText = period === 'today' ? '18 phút' : (period === 'week' ? '19 phút' : '17.5 phút');
+
+            // 1. Funnel Chart
+            destroyChartIfExists('funnel');
+            chartsRegistry['funnel'] = new Chart(document.getElementById('chart-funnel'), {
+                type: 'bar',
+                data: {
+                    labels: ['Đăng ký trực tuyến', 'Check-in tại điểm', 'Đạt khám & Lấy máu', 'Đạt XN 4/4 & Nhập kho'],
+                    datasets: [{
+                        label: 'Số lượt / Đơn vị',
+                        data: [regVal, checkinVal, collectedVal, safeStockVal],
+                        backgroundColor: ['#64748b', '#2563eb', '#d97706', '#16a34a'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true } }
+                }
+            });
+
+            // 2. Deferral Reasons Doughnut
+            destroyChartIfExists('deferral');
+            chartsRegistry['deferral'] = new Chart(document.getElementById('chart-deferral'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Huyết áp / Mạch không đạt', 'Chưa đủ 84 ngày nghỉ', 'Huyết sắc tố Hb thấp', 'Dùng thuốc / Khai báo QR'],
+                    datasets: [{
+                        data: [
+                            Math.round(deferredVal * 0.36),
+                            Math.round(deferredVal * 0.27),
+                            Math.round(deferredVal * 0.23),
+                            Math.max(1, deferredVal - Math.round(deferredVal * 0.86))
+                        ],
+                        backgroundColor: ['#dc2626', '#f59e0b', '#3b82f6', '#8b5cf6'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                    }
+                }
+            });
+
+            // 3. Blood Components & Volume Breakdown
+            destroyChartIfExists('components');
+            chartsRegistry['components'] = new Chart(document.getElementById('chart-components'), {
+                type: 'pie',
+                data: {
+                    labels: ['Hồng cầu lắng 350ml', 'Máu toàn phần 350ml', 'Tiểu cầu gạn tách 250ml', 'Huyết tương tươi 250ml', 'Đơn vị 450ml'],
+                    datasets: [{
+                        data: [
+                            Math.round(collectedVal * 0.48),
+                            Math.round(collectedVal * 0.22),
+                            Math.round(collectedVal * 0.14),
+                            Math.round(collectedVal * 0.10),
+                            Math.max(1, Math.round(collectedVal * 0.06))
+                        ],
+                        backgroundColor: ['#dc2626', '#ef4444', '#f59e0b', '#0ea5e9', '#10b981'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                    }
+                }
+            });
+
+            // 4. Supply vs Hospital Demand
+            destroyChartIfExists('supplyDemand');
+            const groups = Object.keys(bloodStock);
+            const stockVals = Object.values(bloodStock).map(v => Math.round(v * mult * stFactor));
+            const demandVals = [65, 38, 30, 10, 6, 4].map(v => Math.round(v * mult * stFactor));
+
+            chartsRegistry['supplyDemand'] = new Chart(document.getElementById('chart-supply-demand'), {
+                type: 'bar',
+                data: {
+                    labels: groups,
+                    datasets: [
+                        { label: 'Lượng máu sẵn sàng cung ứng', data: stockVals, backgroundColor: '#16a34a', borderRadius: 4 },
+                        { label: 'Nhu cầu đặt từ Bệnh viện', data: demandVals, backgroundColor: '#dc2626', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                    },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Update Executive Table
+            const tbody = document.getElementById('executive-summary-tbody');
+            tbody.innerHTML = `
+                <tr>
+                    <td><strong>Tổng lượt đăng ký & tiếp đón</strong></td>
+                    <td>${targetVal} lượt</td>
+                    <td><strong>${regVal} lượt</strong></td>
+                    <td>${((regVal / Math.max(1, targetVal)) * 100).toFixed(1)}%</td>
+                    <td><span class="badge badge-green">Vượt kế hoạch tiếp cận</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Số đơn vị máu tiếp nhận thành công</strong></td>
+                    <td>${targetVal} đơn vị</td>
+                    <td><strong>${collectedVal} đơn vị</strong></td>
+                    <td>${targetPct}%</td>
+                    <td><span class="badge badge-blue">Đang bám sát chỉ tiêu</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Tỷ lệ tạm hoãn khám sàng lọc</strong></td>
+                    <td>&lt; 15.0%</td>
+                    <td><strong>${deferredVal} lượt (${((deferredVal / Math.max(1, checkinVal)) * 100).toFixed(1)}%)</strong></td>
+                    <td>${((deferredVal / Math.max(1, checkinVal)) * 100).toFixed(1)}%</td>
+                    <td><span class="badge badge-green">Trong ngưỡng kiểm soát</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Đơn vị đạt chuẩn an toàn 4 xét nghiệm</strong></td>
+                    <td>&gt; 98.0%</td>
+                    <td><strong>${safeStockVal} đơn vị</strong></td>
+                    <td>${safePct}%</td>
+                    <td><span class="badge badge-green">An toàn truyền máu cao</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Tồn kho nhóm máu hiếm (O-, AB-)</strong></td>
+                    <td>≥ 10 đơn vị</td>
+                    <td><strong>${(bloodStock['O-'] + bloodStock['AB-']) * mult} đơn vị</strong></td>
+                    <td>${(((bloodStock['O-'] + bloodStock['AB-']) / 10) * 100).toFixed(0)}%</td>
+                    <td><span class="badge badge-red">Cần kích hoạt huy động</span></td>
+                </tr>
+            `;
+        }
+
+        function exportExecutiveSummaryCSV() {
+            const periodLabel = document.getElementById('report-period').selectedOptions[0].text;
+            const rows = [
+                ['Bao cao dieu hanh LifeLink BDMS', periodLabel],
+                ['Chi tieu', 'Ke hoach', 'Thuc te'],
+                ['Tong dang ky', systemStats.target, systemStats.registrations],
+                ['Da lay mau', systemStats.target, systemStats.collected],
+                ['Tam hoan sang loc', '<15%', systemStats.deferred],
+                ['Ton kho O+', 40, bloodStock['O+']],
+                ['Ton kho O- (Hiem)', 5, bloodStock['O-']],
+                ['Ton kho AB- (Hiem)', 5, bloodStock['AB-']]
+            ];
+            const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'LifeLink_BaoCaoLanhDao_26112026.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Đã xuất file CSV tổng hợp báo cáo lãnh đạo!');
+        }
+
+        // ==========================================
+        // PMO MODULE: WBS 3 LEVELS, GANTT 14W, RACI, BUDGET, RISK
+        // ==========================================
+        const wbsData = [
+            { code: '1.0', level: 1, phase: '1', name: 'Giai đoạn 1: Khởi tạo & Phân tích nghiệp vụ y tế', owner: 'PM & BA', duration: '2 tuần (W1-W2)', status: 'Hoàn thành' },
+            { code: '1.1', level: 2, phase: '1', name: 'Khảo sát quy trình tiếp nhận đa điểm & quy định truyền máu', owner: 'BA & Trưởng khoa', duration: '1 tuần (W1)', status: 'Hoàn thành' },
+            { code: '1.1.1', level: 3, phase: '1', name: 'Tài liệu đặc tả yêu cầu nghiệp vụ (BRD) & quy tắc 84 ngày', owner: 'BA', duration: '3 ngày', status: 'Hoàn thành' },
+            { code: '1.1.2', level: 3, phase: '1', name: 'Danh mục biểu mẫu sàng lọc QR & chuẩn mã vạch túi máu', owner: 'BS Sàng lọc', duration: '2 ngày', status: 'Hoàn thành' },
+            { code: '1.2', level: 2, phase: '1', name: 'Lập kế hoạch dự án & Phê duyệt Project Charter', owner: 'PM', duration: '1 tuần (W2)', status: 'Hoàn thành' },
+            { code: '1.2.1', level: 3, phase: '1', name: 'Chốt phạm vi Scope, WBS, RACI và Dự toán ngân sách', owner: 'PM', duration: '5 ngày', status: 'Hoàn thành' },
+
+            { code: '2.0', level: 1, phase: '2', name: 'Giai đoạn 2: Thiết kế Kiến trúc Hệ thống & UI/UX', owner: 'Tech Lead & UI/UX', duration: '2 tuần (W3-W4)', status: 'Hoàn thành' },
+            { code: '2.1', level: 2, phase: '2', name: 'Thiết kế Cơ sở dữ liệu & Bảo mật thông tin người hiến', owner: 'Tech Lead', duration: '1 tuần (W3)', status: 'Hoàn thành' },
+            { code: '2.1.1', level: 3, phase: '2', name: 'Sơ đồ ERD (Người hiến, Túi máu, Chế phẩm, Xét nghiệm, Xuất kho)', owner: 'DB Architect', duration: '3 ngày', status: 'Hoàn thành' },
+            { code: '2.1.2', level: 3, phase: '2', name: 'Cơ chế mã hóa CCCD & phân quyền theo vai trò (RBAC)', owner: 'Security Eng', duration: '2 ngày', status: 'Hoàn thành' },
+            { code: '2.2', level: 2, phase: '2', name: 'Thiết kế Giao diện vận hành 5 Trạm & Dashboard lãnh đạo', owner: 'UI/UX Designer', duration: '1 tuần (W4)', status: 'Hoàn thành' },
+            { code: '2.2.1', level: 3, phase: '2', name: 'Prototype tương tác màn hình Check-in, Khám, Kho & Báo cáo động', owner: 'UI/UX Designer', duration: '5 ngày', status: 'Hoàn thành' },
+
+            { code: '3.0', level: 1, phase: '3', name: 'Giai đoạn 3: Phát triển Phần mềm & Tích hợp Thiết bị', owner: 'Đội Phát triển', duration: '6 tuần (W5-W10)', status: 'Đang thực hiện' },
+            { code: '3.1', level: 2, phase: '3', name: 'Phân hệ Tiếp nhận, Sàng lọc & Sinh tem Barcode (Trạm 1-2)', owner: 'Backend & Frontend', duration: '2 tuần (W5-W6)', status: 'Hoàn thành' },
+            { code: '3.1.1', level: 3, phase: '3', name: 'Module quét QR CCCD & tự động tính khoảng cách 84 ngày', owner: 'Dev Team', duration: '1 tuần', status: 'Hoàn thành' },
+            { code: '3.1.2', level: 3, phase: '3', name: 'Khóa duyệt an toàn & in đồng bộ 03 tem mã vạch túi máu', owner: 'Dev Team', duration: '1 tuần', status: 'Hoàn thành' },
+            { code: '3.2', level: 2, phase: '3', name: 'Phân hệ Xét nghiệm 4 chỉ số & Quản trị Kho chế phẩm (Trạm 4-5)', owner: 'Backend Team', duration: '2 tuần (W7-W8)', status: 'Đang thực hiện' },
+            { code: '3.2.1', level: 3, phase: '3', name: 'Cơ chế khóa xuất kho tự động & cách ly túi dương tính HIV/HBV/HCV/GM', owner: 'Backend Dev', duration: '1 tuần', status: 'Đang thực hiện' },
+            { code: '3.2.2', level: 3, phase: '3', name: 'Cảnh báo hạn dùng chế phẩm & lập phiếu xuất kho liên tuyến', owner: 'Backend Dev', duration: '1 tuần', status: 'Đang thực hiện' },
+            { code: '3.3', level: 2, phase: '3', name: 'Phân hệ Huy động Máu hiếm khẩn cấp & Báo cáo BI động', owner: 'Fullstack & Data', duration: '2 tuần (W9-W10)', status: 'Chưa bắt đầu' },
+            { code: '3.3.1', level: 3, phase: '3', name: 'Thuật toán ghép người hiến O-/AB- theo bán kính & gửi SMS/Zalo', owner: 'Algorithm Dev', duration: '1 tuần', status: 'Chưa bắt đầu' },
+            { code: '3.3.2', level: 3, phase: '3', name: 'Dashboard biểu đồ động thời gian thực & xuất báo cáo PDF/CSV', owner: 'Data Analyst', duration: '1 tuần', status: 'Chưa bắt đầu' },
+
+            { code: '4.0', level: 1, phase: '4', name: 'Giai đoạn 4: Kiểm thử Chất lượng (QA) & Nghiệm thu UAT', owner: 'QA & Hội đồng Y tế', duration: '2 tuần (W11-W12)', status: 'Chưa bắt đầu' },
+            { code: '4.1', level: 2, phase: '4', name: 'Kiểm thử tích hợp, tải trọng & an toàn dữ liệu', owner: 'QA Lead', duration: '1 tuần (W11)', status: 'Chưa bắt đầu' },
+            { code: '4.1.1', level: 3, phase: '4', name: 'Kiểm thử kịch bản 500 lượt đăng ký đồng thời & quét barcode tốc độ cao', owner: 'QA Engineer', duration: '5 ngày', status: 'Chưa bắt đầu' },
+            { code: '4.2', level: 2, phase: '4', name: 'Diễn tập vận hành thực tế (UAT) tại điểm hiến máu', owner: 'Trưởng đoàn & BS', duration: '1 tuần (W12)', status: 'Chưa bắt đầu' },
+            { code: '4.2.1', level: 3, phase: '4', name: 'Ký biên bản nghiệm thu UAT & khắc phục các lỗi phát sinh', owner: 'PM & Trưởng đoàn', duration: '5 ngày', status: 'Chưa bắt đầu' },
+
+            { code: '5.0', level: 1, phase: '5', name: 'Giai đoạn 5: Đào tạo, Go-Live & Bàn giao Vận hành', owner: 'PM & Đội Triển khai', duration: '2 tuần (W13-W14)', status: 'Chưa bắt đầu' },
+            { code: '5.1', level: 2, phase: '5', name: 'Đào tạo nhân viên y tế & cấu hình hạ tầng chính thức', owner: 'BA & DevOps', duration: '1 tuần (W13)', status: 'Chưa bắt đầu' },
+            { code: '5.1.1', level: 3, phase: '5', name: 'Tập huấn sử dụng theo 4 vai trò & bàn giao tài liệu HDSD', owner: 'BA', duration: '5 ngày', status: 'Chưa bắt đầu' },
+            { code: '5.2', level: 2, phase: '5', name: 'Vận hành chính thức (Go-Live) & Đóng dự án PMO', owner: 'Toàn đội dự án', duration: '1 tuần (W14)', status: 'Chưa bắt đầu' },
+            { code: '5.2.1', level: 3, phase: '5', name: 'Trực hỗ trợ hiện trường ngày hội hiến máu & ký biên bản bàn giao', owner: 'PM & Tech Lead', duration: '5 ngày', status: 'Chưa bắt đầu' }
+        ];
+
+        const ganttTasks = [
+            { name: '1.1 Khảo sát & Đặc tả nghiệp vụ (BRD)', start: 1, end: 1, state: 'done' },
+            { name: '1.2 Chốt Scope, WBS & Project Charter', start: 2, end: 2, state: 'done' },
+            { name: '2.1 Thiết kế CSDL & Phân quyền RBAC', start: 3, end: 3, state: 'done' },
+            { name: '2.2 Thiết kế UI/UX 5 Trạm & Dashboard', start: 4, end: 4, state: 'done' },
+            { name: '3.1 Phát triển Trạm 1-2 (QR 84d & Barcode)', start: 5, end: 6, state: 'done' },
+            { name: '3.2 Phát triển Trạm 4-5 (XN 4 chỉ số & Kho)', start: 7, end: 8, state: 'active' },
+            { name: '3.3 Module Máu hiếm khẩn cấp & BI Charts', start: 9, end: 10, state: 'active' },
+            { name: '4.1 Kiểm thử tích hợp & Hiệu năng tải cao', start: 11, end: 11, state: 'active' },
+            { name: '4.2 Diễn tập & Nghiệm thu UAT hiện trường', start: 12, end: 12, state: 'milestone' },
+            { name: '5.1 Đào tạo cán bộ y tế & Cài đặt thiết bị', start: 13, end: 13, state: 'active' },
+            { name: '5.2 Go-Live chính thức & Bàn giao PMO', start: 14, end: 14, state: 'milestone' }
+        ];
+
+        const raciData = [
+            { task: 'Phê duyệt Phạm vi (Scope), Ngân sách & Tiến độ 14 tuần', pm: 'R', sponsor: 'A', ba: 'C', dev: 'I', qa: 'I' },
+            { task: 'Ban hành quy tắc sàng lọc 84 ngày & tiêu chuẩn XN 4 chỉ số', pm: 'I', sponsor: 'A', ba: 'R', dev: 'C', qa: 'C' },
+            { task: 'Thiết kế kiến trúc dữ liệu, mã vạch & bảo mật CCCD', pm: 'A', sponsor: 'I', ba: 'C', dev: 'R', qa: 'C' },
+            { task: 'Phát triển các phân hệ phần mềm & biểu đồ báo cáo động', pm: 'A', sponsor: 'I', ba: 'C', dev: 'R', qa: 'I' },
+            { task: 'Kiểm thử chất lượng, an toàn khóa túi máu & diễn tập UAT', pm: 'A', sponsor: 'C', ba: 'C', dev: 'C', qa: 'R' },
+            { task: 'Đào tạo nhân sự các trạm & Ký nghiệm thu Go-Live', pm: 'R', sponsor: 'A', ba: 'R', dev: 'C', qa: 'C' }
+        ];
+
+        const budgetData = [
+            { item: '1. Nhân sự Phân tích, Thiết kế & Quản trị PMO', plan: 110000000, spent: 78000000 },
+            { item: '2. Nhân sự Phát triển Phần mềm & Tích hợp BI', plan: 195000000, spent: 82000000 },
+            { item: '3. Thiết bị quét QR/Barcode & Máy in tem nhiệt chuyên dụng', plan: 65000000, spent: 14000000 },
+            { item: '4. Hạ tầng Cloud Server, Bảo mật SSL & SMS/Zalo Gateway', plan: 40000000, spent: 8000000 },
+            { item: '5. Kiểm thử UAT, Đào tạo nhân viên y tế & Tài liệu', plan: 30000000, spent: 0 },
+            { item: '6. Quỹ dự phòng rủi ro quản trị (Contingency 10%)', plan: 45000000, spent: 0 }
+        ];
+
+        let riskData = [
+            { id: 'RR-01', desc: 'Mất kết nối Internet tại các điểm hiến máu lưu động gây gián đoạn Check-in', cat: 'Kỹ thuật & Hạ tầng', prob: 3, imp: 4, mit: 'Trang bị router 4G dự phòng đa nhà mạng và cơ chế lưu đệm cục bộ (Offline sync).', owner: 'Tech Lead' },
+            { id: 'RR-02', desc: 'Sai lệch hoặc mờ mã vạch khi dán lên túi máu và ống nghiệm trong môi trường lạnh', cat: 'An toàn Y tế & Dữ liệu', prob: 2, imp: 5, mit: 'Sử dụng giấy in tem nhiệt chống thấm nước/chịu lạnh sâu và kiểm tra quét 2 lần tại Trạm 2 & Trạm 4.', owner: 'QA & Thủ kho' },
+            { id: 'RR-03', desc: 'Thay đổi biểu mẫu khai báo y tế hoặc quy định chuyên môn trong quá trình phát triển', cat: 'Phạm vi Dự án', prob: 3, imp: 3, mit: 'Thiết kế bộ câu hỏi sàng lọc dạng cấu hình động (Dynamic Form) để quản trị viên tự cập nhật.', owner: 'BA & PM' },
+            { id: 'RR-04', desc: 'Rò rỉ thông tin định danh cá nhân (CCCD, SĐT, kết quả XN) của người hiến máu', cat: 'An toàn Y tế & Dữ liệu', prob: 2, imp: 5, mit: 'Mã hóa dữ liệu nhạy cảm chuẩn AES-256, phân quyền chặt theo vai trò và ghi nhận Audit Log mọi thao tác.', owner: 'Security Eng' },
+            { id: 'RR-05', desc: 'Nhân viên y tế bỡ ngỡ thao tác phần mềm trong ngày đầu Go-Live gây ùn ứ tại Trạm khám', cat: 'Vận hành & Nhân sự', prob: 3, imp: 4, mit: 'Tổ chức diễn tập UAT thực tế tại Tuần 12 và bố trí 02 kỹ thuật viên trực hỗ trợ tại chỗ tuần đầu Go-Live.', owner: 'PM & Trưởng đoàn' }
+        ];
+
+        function switchPMOPane(paneId, btn) {
+            document.querySelectorAll('.pmo-pane').forEach(p => p.classList.remove('active'));
+            document.getElementById('pmo-pane-' + paneId).classList.add('active');
+            document.querySelectorAll('.pmo-subtab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            if (paneId === 'budget') {
+                renderPMOBudgetChart();
+            }
+        }
+
+        function renderWBS() {
+            const filter = document.getElementById('wbs-filter') ? document.getElementById('wbs-filter').value : 'ALL';
+            const tbody = document.getElementById('wbs-table-body');
+            if (!tbody) return;
+
+            const filtered = wbsData.filter(item => filter === 'ALL' || item.phase === filter);
+            tbody.innerHTML = filtered.map(item => {
+                const rowClass = item.level === 1 ? 'wbs-l1' : (item.level === 2 ? 'wbs-l2' : '');
+                const nameClass = item.level === 3 ? 'wbs-l3' : '';
+                const lvlBadge = item.level === 1
+                    ? '<span class="badge badge-blue">Cấp 1</span>'
+                    : (item.level === 2 ? '<span class="badge badge-gray">Cấp 2</span>' : '<span style="font-size:12px; color:var(--text-muted);">Cấp 3</span>');
+                const stBadge = item.status === 'Hoàn thành'
+                    ? '<span class="badge badge-green">✓ Hoàn thành</span>'
+                    : (item.status === 'Đang thực hiện' ? '<span class="badge badge-yellow">⏳ Đang làm</span>' : '<span class="badge badge-gray">Kế hoạch</span>');
+                return `
+                    <tr class="${rowClass}">
+                        <td><strong>${item.code}</strong></td>
+                        <td>${lvlBadge}</td>
+                        <td class="${nameClass}">${item.name}</td>
+                        <td>${item.owner}</td>
+                        <td>${item.duration}</td>
+                        <td>${stBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderGantt() {
+            const tbody = document.getElementById('gantt-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = ganttTasks.map(t => {
+                let cells = '';
+                for (let w = 1; w <= 14; w++) {
+                    if (w >= t.start && w <= t.end) {
+                        const cls = t.state === 'done' ? 'done' : (t.state === 'milestone' ? 'milestone' : '');
+                        cells += `<td><div class="gantt-bar ${cls}" title="Tuần ${w}: ${t.name}"></div></td>`;
+                    } else {
+                        cells += `<td></td>`;
+                    }
+                }
+                return `<tr><td class="task-col"><strong>${t.name}</strong></td>${cells}</tr>`;
+            }).join('');
+        }
+
+        function renderRACI() {
+            const tbody = document.getElementById('raci-table-body');
+            if (!tbody) return;
+            const fmt = val => `<td class="raci-cell raci-${val}">${val}</td>`;
+            tbody.innerHTML = raciData.map(r => `
+                <tr>
+                    <td><strong>${r.task}</strong></td>
+                    ${fmt(r.pm)}
+                    ${fmt(r.sponsor)}
+                    ${fmt(r.ba)}
+                    ${fmt(r.dev)}
+                    ${fmt(r.qa)}
+                </tr>
+            `).join('');
+        }
+
+        function renderBudgetTable() {
+            const tbody = document.getElementById('budget-table-body');
+            if (!tbody) return;
+            const total = budgetData.reduce((s, x) => s + x.plan, 0);
+            tbody.innerHTML = budgetData.map(b => {
+                const pct = ((b.plan / total) * 100).toFixed(1);
+                return `
+                    <tr>
+                        <td><strong>${b.item}</strong></td>
+                        <td>${b.plan.toLocaleString('vi-VN')} ₫</td>
+                        <td style="color:var(--green); font-weight:600;">${b.spent.toLocaleString('vi-VN')} ₫</td>
+                        <td>${pct}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderPMOBudgetChart() {
+            if (typeof Chart === 'undefined') return;
+            const ctx = document.getElementById('chart-pmo-budget');
+            if (!ctx) return;
+            destroyChartIfExists('pmoBudget');
+            chartsRegistry['pmoBudget'] = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Phân tích & PMO', 'Phát triển & BI', 'Thiết bị Barcode/QR', 'Cloud & SMS', 'UAT & Đào tạo', 'Dự phòng 10%'],
+                    datasets: [{
+                        data: budgetData.map(b => b.plan / 1000000),
+                        backgroundColor: ['#2563eb', '#dc2626', '#16a34a', '#0ea5e9', '#8b5cf6', '#f59e0b'],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11.5 } } }
+                    }
+                }
+            });
+        }
+
+        function renderRisks() {
+            const tbody = document.getElementById('risk-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = riskData.map(r => {
+                const score = r.prob * r.imp;
+                let lvlBadge = '<span class="badge badge-yellow">Trung bình (' + score + ')</span>';
+                if (score >= 12) lvlBadge = '<span class="badge badge-red">Cao (' + score + ')</span>';
+                else if (score <= 6) lvlBadge = '<span class="badge badge-green">Thấp (' + score + ')</span>';
+                return `
+                    <tr>
+                        <td><strong>${r.id}</strong></td>
+                        <td><strong>${r.desc}</strong></td>
+                        <td>${r.cat}</td>
+                        <td style="text-align:center;">${r.prob} × ${r.imp}</td>
+                        <td>${lvlBadge}</td>
+                        <td>${r.mit}</td>
+                        <td><strong>${r.owner}</strong></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openRiskModal() {
+            document.getElementById('risk-modal').style.display = 'flex';
+        }
+        function closeRiskModal() {
+            document.getElementById('risk-modal').style.display = 'none';
+        }
+        function saveNewRisk() {
+            const desc = document.getElementById('new-risk-desc').value.trim();
+            const cat = document.getElementById('new-risk-cat').value;
+            const owner = document.getElementById('new-risk-owner').value.trim() || 'PM';
+            const prob = parseInt(document.getElementById('new-risk-prob').value, 10);
+            const imp = parseInt(document.getElementById('new-risk-imp').value, 10);
+            const mit = document.getElementById('new-risk-mit').value.trim();
+
+            if (!desc || !mit) {
+                showToast('Vui lòng nhập đầy đủ mô tả rủi ro và biện pháp ứng phó!', true);
+                return;
+            }
+            const nextId = 'RR-0' + (riskData.length + 1);
+            riskData.unshift({ id: nextId, desc, cat, prob, imp, mit, owner });
+            renderRisks();
+            updateLiveScoreBadge();
+            saveStateToStorage();
+            closeRiskModal();
+            addAuditLog('PMO', `Thêm rủi ro mới ${nextId} (${desc})`);
+            showToast(`Đã thêm rủi ro ${nextId} vào Sổ đăng ký PMO!`);
+        }
+
+        function exportPMOCSV() {
+            const rows = [
+                ['HO SO QUAN TRI DU AN PMO - LIFELINK BDMS'],
+                ['Ma WBS', 'Cap', 'Hang muc cong viec', 'Phu trach', 'Thoi luong', 'Trang thai'],
+                ...wbsData.map(w => [w.code, 'Cap ' + w.level, w.name, w.owner, w.duration, w.status]),
+                [],
+                ['SO DANG KY RUI RO (RISK REGISTER)'],
+                ['Ma RR', 'Mo ta rui ro', 'Nhom', 'Diem rui ro', 'Bien phap giam thieu', 'Chu so huu'],
+                ...riskData.map(r => [r.id, r.desc, r.cat, r.prob * r.imp, r.mit, r.owner])
+            ];
+            const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'LifeLink_HoSoPMO_WBS_Risk_2026.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Đã xuất file CSV Hồ sơ PMO (WBS & Risk Register)!');
+        }
+
+        function initPMOModule() {
+            renderWBS();
+            renderGantt();
+            renderRACI();
+            renderBudgetTable();
+            renderRisks();
+            renderPMOBudgetChart();
+        }
+
+        const STORAGE_KEY = 'lifelink_bdms_state_2026';
+
+        let station3Records = [
+            { code: 'VN26110040', donor: 'Nguyễn Minh Quân (DK-039)', blood: 'O+', vol: '350ml', status: 'DONE', note: 'Hoàn tất an toàn, không phản ứng' },
+            { code: 'VN26110041', donor: 'Lê Hoàng Nam (DK-043)', blood: 'O-', vol: '450ml', status: 'COLLECTING', note: 'Đang lấy máu tại giường số 04' }
+        ];
+
+        function saveStateToStorage() {
+            try {
+                const payload = {
+                    systemStats,
+                    bloodStock,
+                    registrationsData,
+                    bagsData,
+                    auditLogs,
+                    riskData,
+                    station3Records,
+                    bagCounter,
+                    regCounter
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+            } catch (e) {
+                // Ignore storage quota errors
+            }
+        }
+
+        function loadStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (data.systemStats) systemStats = data.systemStats;
+                if (data.bloodStock) bloodStock = data.bloodStock;
+                if (Array.isArray(data.registrationsData)) registrationsData = data.registrationsData;
+                if (Array.isArray(data.bagsData)) bagsData = data.bagsData;
+                if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
+                if (Array.isArray(data.riskData)) riskData = data.riskData;
+                if (Array.isArray(data.station3Records)) station3Records = data.station3Records;
+                if (typeof data.bagCounter === 'number') bagCounter = data.bagCounter;
+                if (typeof data.regCounter === 'number') regCounter = data.regCounter;
+            } catch (e) {
+                // Fallback to default state
+            }
+        }
+
+        function resetDemoState() {
+            localStorage.removeItem(STORAGE_KEY);
+            showToast('Đang khôi phục dữ liệu mẫu ban đầu...');
+            setTimeout(() => location.reload(), 400);
+        }
+
+        function renderStation3() {
+            const tbody = document.getElementById('station3-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = station3Records.map((rec, i) => {
+                const stBadge = rec.status === 'DONE'
+                    ? '<span class="badge badge-green">✓ Đã thu nhận</span>'
+                    : '<span class="badge badge-blue">🩸 Đang lấy máu</span>';
+                const btnHtml = rec.status === 'COLLECTING'
+                    ? `<button class="btn btn-success btn-sm" onclick="completeCollection(${i})">✓ Hoàn tất lấy máu</button>`
+                    : `<span style="font-size:12px; color:var(--text-muted);">Đã chuyển Trạm 4</span>`;
+                return `
+                    <tr>
+                        <td><strong>${rec.code}</strong></td>
+                        <td>${rec.donor}</td>
+                        <td><strong style="color:var(--primary);">${rec.blood}</strong></td>
+                        <td>${rec.vol}</td>
+                        <td>${rec.note}</td>
+                        <td>${stBadge} &nbsp; ${btnHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function completeCollection(idx) {
+            const rec = station3Records[idx];
+            if (!rec) return;
+            rec.status = 'DONE';
+            rec.note = 'Hoàn tất lấy máu an toàn, chuyển mẫu xét nghiệm';
+            renderStation3();
+            addAuditLog('Trạm 3 (Lấy máu)', `Hoàn tất lấy máu túi ${rec.code} (${rec.blood}, ${rec.vol})`);
+            saveStateToStorage();
+            showToast(`Đã xác nhận hoàn tất lấy máu túi ${rec.code}!`);
+        }
+
+        function openSplitModal() {
+            const sel = document.getElementById('split-source-bag');
+            const wholeBags = bagsData.filter(b => b.type.toLowerCase().includes('máu toàn phần'));
+            if (wholeBags.length === 0) {
+                showToast('Hiện không có túi máu toàn phần nào trong kho để tách chế phẩm!', true);
+                return;
+            }
+            sel.innerHTML = wholeBags.map(b => `<option value="${b.code}">${b.code} — Nhóm ${b.blood} (${b.type})</option>`).join('');
+            document.getElementById('split-modal').style.display = 'flex';
+        }
+
+        function closeSplitModal() {
+            document.getElementById('split-modal').style.display = 'none';
+        }
+
+        function executeComponentSplit() {
+            const code = document.getElementById('split-source-bag').value;
+            const useRBC = document.getElementById('split-rbc').checked;
+            const usePLT = document.getElementById('split-plt').checked;
+            const useFFP = document.getElementById('split-ffp').checked;
+
+            if (!useRBC && !usePLT && !useFFP) {
+                showToast('Vui lòng chọn ít nhất 1 loại chế phẩm để tách chiết!', true);
+                return;
+            }
+
+            const srcIdx = bagsData.findIndex(b => b.code === code);
+            if (srcIdx === -1) return;
+            const srcBag = bagsData[srcIdx];
+            const created = [];
+
+            if (useRBC) {
+                const c = code + '-RBC';
+                created.push(c);
+                bagsData.splice(srcIdx + 1, 0, {
+                    code: c, blood: srcBag.blood, type: 'Hồng cầu lắng (Tách)',
+                    expiry: '05/01/2027', lab: srcBag.lab, status: srcBag.status
+                });
+            }
+            if (usePLT) {
+                const c = code + '-PLT';
+                created.push(c);
+                bagsData.splice(srcIdx + 1, 0, {
+                    code: c, blood: srcBag.blood, type: 'Tiểu cầu đậm đặc (Tách)',
+                    expiry: '07/12/2026', lab: srcBag.lab, status: srcBag.status === 'ready' ? 'expiring' : srcBag.status
+                });
+            }
+            if (useFFP) {
+                const c = code + '-FFP';
+                created.push(c);
+                bagsData.splice(srcIdx + 1, 0, {
+                    code: c, blood: srcBag.blood, type: 'Huyết tương tươi (Tách)',
+                    expiry: '02/12/2027', lab: srcBag.lab, status: srcBag.status
+                });
+            }
+
+            bagsData.splice(srcIdx, 1);
+            renderBags(bagsData);
+            updateDashboard();
+            closeSplitModal();
+            addAuditLog('Điều chế chế phẩm', `Tách túi ${code} thành ${created.join(', ')}`);
+            saveStateToStorage();
+            showToast(`Đã tách thành công thành ${created.length} túi chế phẩm: ${created.join(', ')}!`);
+        }
+
+
+        loadStateFromStorage();
+        // Initial boot
+        renderRegistrations(registrationsData);
+        renderBags(bagsData);
+        renderAuditLogs();
+        updateDashboard();
+        checkDonorEligibility();
+    </script>
+</body>
+</html>
