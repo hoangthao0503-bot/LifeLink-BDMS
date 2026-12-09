@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeLink BDMS - Hệ thống Quản lý Người hiến máu, Kho máu & Hồ sơ PMO</title>
+    <title>LifeLink BDMS - Hệ thống Quản lý Người hiến máu & Điều phối Kho máu</title>
     <style>
         :root {
             --primary: #dc2626;
@@ -739,117 +739,6 @@
             background: var(--red);
         }
 
-        /* PMO Styles */
-        .pmo-subtabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 12px;
-        }
-
-        .pmo-subtab-btn {
-            padding: 8px 14px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: #fff;
-            color: var(--text-main);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .pmo-subtab-btn:hover {
-            background: #f1f5f9;
-        }
-
-        .pmo-subtab-btn.active {
-            background: var(--secondary);
-            color: #fff;
-            border-color: var(--secondary);
-        }
-
-        .pmo-pane {
-            display: none;
-        }
-
-        .pmo-pane.active {
-            display: block;
-        }
-
-        .smart-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-            gap: 14px;
-            margin-top: 14px;
-        }
-
-        .smart-box {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 14px;
-            background: #f8fafc;
-        }
-
-        .smart-letter {
-            display: inline-flex;
-            width: 28px;
-            height: 28px;
-            border-radius: 6px;
-            background: var(--primary);
-            color: #fff;
-            font-weight: 800;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 8px;
-            font-size: 14px;
-        }
-
-        .wbs-l1 { background: #eff6ff; font-weight: 700; color: #1e3a8a; }
-        .wbs-l2 { background: #f8fafc; font-weight: 600; }
-        .wbs-l3 { padding-left: 34px !important; color: var(--text-main); }
-
-        .gantt-table th, .gantt-table td {
-            padding: 7px 6px;
-            font-size: 12px;
-            text-align: center;
-            border: 1px solid var(--border);
-        }
-
-        .gantt-table td.task-col, .gantt-table th.task-col {
-            text-align: left;
-            padding: 8px 10px;
-            min-width: 230px;
-            position: sticky;
-            left: 0;
-            background: #fff;
-            z-index: 2;
-        }
-
-        .gantt-table th.task-col { background: #f8fafc; }
-
-        .gantt-bar {
-            height: 16px;
-            border-radius: 4px;
-            background: var(--blue);
-            margin: 0 auto;
-        }
-
-        .gantt-bar.milestone { background: var(--primary); }
-        .gantt-bar.done { background: var(--green); }
-
-        .raci-cell {
-            text-align: center !important;
-            font-weight: 700;
-        }
-
-        .raci-R { background: #fee2e2; color: #991b1b; }
-        .raci-A { background: #fef3c7; color: #92400e; }
-        .raci-C { background: #dbeafe; color: #1e40af; }
-        .raci-I { background: #f1f5f9; color: #475569; }
-
         .live-sync-pill {
             display: inline-flex;
             align-items: center;
@@ -914,10 +803,9 @@
         }
 
         @media print {
-            .sidebar, .topbar, .report-toolbar, .pmo-subtabs, .btn, .modal-backdrop, .toast { display: none !important; }
+            .sidebar, .topbar, .report-toolbar, .btn, .modal-backdrop, .toast { display: none !important; }
             .main-content { width: 100%; }
             .tab-section.active { display: block !important; }
-            .pmo-pane.active { display: block !important; }
             .card, .chart-card { break-inside: avoid; box-shadow: none; }
         }
 
@@ -945,7 +833,7 @@
             <div class="brand-icon">+</div>
             <div class="brand-text">
                 <h1>LifeLink BDMS</h1>
-                <span>Blood Donor, Inventory & PMO Suite</span>
+                <span>Blood Donor & Inventory Management Suite</span>
             </div>
         </div>
 
@@ -970,11 +858,6 @@
             </button>
             <button class="nav-item" onclick="switchTab('reports', this)">
                 📈 Báo cáo & Thống kê động
-            </button>
-
-            <div class="nav-label">Quản trị Dự án</div>
-            <button class="nav-item" onclick="switchTab('pmo', this)">
-                🗂️ Hồ sơ Quản trị Dự án (PMO)
             </button>
         </nav>
 
@@ -1486,9 +1369,9 @@
             <section id="tab-reports" class="tab-section">
                 <div class="score-banner">
                     <div>
-                        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.6px; color:#fca5a5; font-weight:700;">Hệ thống Quản lý Người hiến máu, Kho máu & Hồ sơ PMO</div>
-                        <div style="font-size:20px; font-weight:800; margin-top:4px;">LifeLink BDMS — Tích hợp Cổng Người hiến, Vận hành 5 Trạm & Quản trị PMO</div>
-                        <div style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">Đặt lịch toàn phần/tiểu cầu • Tra cứu mã bảo mật • Chu kỳ 12w/3w • Khóa 4 XN & Hủy túi • Điều phối BV • Hồ sơ PMO 6 phần • localStorage</div>
+                        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.6px; color:#fca5a5; font-weight:700;">Hệ thống Quản lý Người hiến máu & Điều phối Kho máu</div>
+                        <div style="font-size:20px; font-weight:800; margin-top:4px;">LifeLink BDMS — Tích hợp Cổng Người hiến & Vận hành 5 Trạm</div>
+                        <div style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">Đặt lịch toàn phần/tiểu cầu • Tra cứu mã bảo mật • Chu kỳ 12w/3w • Khóa 4 XN & Hủy túi • Điều phối BV • localStorage</div>
                     </div>
                 </div>
 
@@ -1603,267 +1486,6 @@
                 </div>
             </section>
 
-            <!-- ========================================================= -->
-            <!-- TAB 6: HỒ SƠ QUẢN TRỊ DỰ ÁN (PMO)                        -->
-            <!-- ========================================================= -->
-            <section id="tab-pmo" class="tab-section">
-                <div class="report-toolbar">
-                    <div>
-                        <strong style="font-size:15px;">🗂️ Hồ sơ Quản trị Dự án: Hệ thống Quản lý Người hiến máu & Điều phối Kho máu (LifeLink BDMS)</strong>
-                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">Mã dự án: PMO-VNU-2026 • Chuẩn quản trị PMBOK / Agile Hybrid • Thời gian triển khai: 14 Tuần</div>
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button class="btn btn-outline btn-sm" onclick="exportPMOCSV()">📥 Xuất CSV Hồ sơ PMO</button>
-                        <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ In Hồ sơ Dự án</button>
-                    </div>
-                </div>
-
-                <div class="pmo-subtabs">
-                    <button class="pmo-subtab-btn active" onclick="switchPMOPane('scope', this)">1. Scope & Mục tiêu SMART</button>
-                    <button class="pmo-subtab-btn" onclick="switchPMOPane('wbs', this)">2. WBS 3 Cấp</button>
-                    <button class="pmo-subtab-btn" onclick="switchPMOPane('gantt', this)">3. Tiến độ Gantt 14 Tuần</button>
-                    <button class="pmo-subtab-btn" onclick="switchPMOPane('raci', this)">4. Ma trận RACI</button>
-                    <button class="pmo-subtab-btn" onclick="switchPMOPane('budget', this)">5. Dự toán Ngân sách</button>
-                    <button class="pmo-subtab-btn" onclick="switchPMOPane('risk', this)">6. Sổ đăng ký Rủi ro (Risk Register)</button>
-                </div>
-
-                <!-- PANE 1: SCOPE & SMART -->
-                <div id="pmo-pane-scope" class="pmo-pane active">
-                    <div class="grid-2">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="card-title">✅ Phạm vi Trong dự án (In-Scope)</div>
-                            </div>
-                            <ul style="padding-left:18px; font-size:13.5px; line-height:1.75;">
-                                <li>Cổng người hiến máu: đặt lịch hiến máu toàn phần / tiểu cầu, khai báo sàng lọc, tra cứu lịch sử & kết quả xét nghiệm bằng mã bảo mật, tìm điểm hiến và nhắc lịch 12 tuần / 3 tuần.</li>
-                                <li>Quản lý chiến dịch, giới hạn số lượng theo khung giờ chống ùn tắc và kiểm tra chu kỳ hiến lại tự động.</li>
-                                <li>Quản lý vòng đời túi máu bằng mã vạch đồng bộ, tự động khóa xuất kho khi chưa đạt 4/4 xét nghiệm, tách chế phẩm và hủy túi máu.</li>
-                                <li>Thuật toán ghép người hiến nhóm máu hiếm (O-, AB-) theo bán kính, gửi SMS/Zalo và xuất phiếu điều phối liên viện.</li>
-                                <li>Dashboard báo cáo điều hành thời gian thực và phân hệ Hồ sơ quản trị PMO phục vụ nghiệm thu.</li>
-                            </ul>
-                        </div>
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="card-title">🚫 Ngoài phạm vi (Out-of-Scope) & Ràng buộc</div>
-                            </div>
-                            <ul style="padding-left:18px; font-size:13.5px; line-height:1.75;">
-                                <li><strong>Ngoài phạm vi:</strong> Không thay thế hệ thống bệnh án điện tử (HIS/EMR) nội bộ của bệnh viện; không trực tiếp xử lý thanh toán bảo hiểm y tế.</li>
-                                <li><strong>Ràng buộc pháp lý:</strong> Tuân thủ quy định chuyên môn truyền máu và bảo mật dữ liệu cá nhân (che thông tin định danh trên giao diện công khai/vận hành).</li>
-                                <li><strong>Ràng buộc tiến độ & ngân sách:</strong> Hoàn thành toàn bộ 5 giai đoạn trong <strong>14 tuần</strong> với tổng mức đầu tư <strong>485.000.000 VNĐ</strong> (bao gồm quỹ dự phòng 10%).</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-header">
-                            <div class="card-title">🎯 Mục tiêu Dự án theo Tiêu chí SMART</div>
-                        </div>
-                        <div class="smart-grid">
-                            <div class="smart-box">
-                                <div class="smart-letter">S</div>
-                                <strong>Specific (Cụ thể)</strong>
-                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Xây dựng nền tảng quản lý tập trung từ đặt lịch, khám sàng lọc, xét nghiệm 4 chỉ số đến xuất kho/hủy túi và huy động máu hiếm khẩn cấp.</p>
-                            </div>
-                            <div class="smart-box">
-                                <div class="smart-letter">M</div>
-                                <strong>Measurable (Đo lường được)</strong>
-                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Giảm thời gian tiếp nhận & sàng lọc xuống <strong>≤ 18 phút/người</strong>; <strong>100% túi máu</strong> kiểm soát mã vạch và <strong>0% sai sót</strong> xuất kho túi chưa đạt XN.</p>
-                            </div>
-                            <div class="smart-box">
-                                <div class="smart-letter">A</div>
-                                <strong>Achievable (Khả thi)</strong>
-                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Phát triển trên kiến trúc Web chuẩn hóa, tương thích máy quét QR/Barcode và dễ dàng nâng cấp lên kiến trúc Cloud/API thực tế.</p>
-                            </div>
-                            <div class="smart-box">
-                                <div class="smart-letter">R</div>
-                                <strong>Relevant (Thực tiễn)</strong>
-                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Giải quyết trực tiếp bài toán thiếu hụt nhóm máu hiếm, giới hạn khung giờ tiếp nhận và tra cứu minh bạch cho người hiến máu.</p>
-                            </div>
-                            <div class="smart-box">
-                                <div class="smart-letter">T</div>
-                                <strong>Time-bound (Có thời hạn)</strong>
-                                <p style="font-size:13px; color:var(--text-muted); margin-top:6px;">Hoàn thành phân tích, phát triển, kiểm thử UAT, đào tạo nhân sự và vận hành chính thức (Go-Live) trong <strong>14 tuần</strong>.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANE 2: WBS 3 LEVELS -->
-                <div id="pmo-pane-wbs" class="pmo-pane">
-                    <div class="card">
-                        <div class="card-header">
-                            <div>
-                                <div class="card-title">🌲 Cấu trúc Phân rã Công việc (WBS 3 Cấp - Work Breakdown Structure)</div>
-                                <span style="font-size:12px; color:var(--text-muted);">Cấu trúc phân cấp: Cấp 1 (Giai đoạn) → Cấp 2 (Gói công việc chính) → Cấp 3 (Hạng mục bàn giao cụ thể)</span>
-                            </div>
-                            <select id="wbs-filter" class="form-control" style="width:220px;" onchange="renderWBS()">
-                                <option value="ALL">Tất cả 5 Giai đoạn (Cấp 1)</option>
-                                <option value="1">1.0 Khởi tạo & Phân tích nghiệp vụ</option>
-                                <option value="2">2.0 Thiết kế Kiến trúc & UI/UX</option>
-                                <option value="3">3.0 Phát triển Phần mềm & Tích hợp</option>
-                                <option value="4">4.0 Kiểm thử & Bảo mật Y tế</option>
-                                <option value="5">5.0 Triển khai, Đào tạo & Bàn giao</option>
-                            </select>
-                        </div>
-                        <div class="table-responsive">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th style="width:95px;">Mã WBS</th>
-                                        <th style="width:85px;">Cấp độ</th>
-                                        <th>Tên hạng mục công việc / Sản phẩm bàn giao</th>
-                                        <th>Đơn vị phụ trách</th>
-                                        <th>Thời lượng</th>
-                                        <th>Trạng thái</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="wbs-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANE 3: GANTT 14 WEEKS -->
-                <div id="pmo-pane-gantt" class="pmo-pane">
-                    <div class="card">
-                        <div class="card-header">
-                            <div>
-                                <div class="card-title">📅 Biểu đồ Tiến độ Dự án Gantt 14 Tuần (W1 – W14)</div>
-                                <span style="font-size:12px; color:var(--text-muted);">
-                                    <span style="color:var(--green); font-weight:700;">■ Hoàn thành</span> &nbsp;|&nbsp;
-                                    <span style="color:var(--blue); font-weight:700;">■ Đang/Sắp triển khai</span> &nbsp;|&nbsp;
-                                    <span style="color:var(--primary); font-weight:700;">■ Cột mốc nghiệm thu (Milestone)</span>
-                                </span>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table class="gantt-table">
-                                <thead>
-                                    <tr>
-                                        <th class="task-col">Gói công việc (WBS)</th>
-                                        <th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>W6</th><th>W7</th>
-                                        <th>W8</th><th>W9</th><th>W10</th><th>W11</th><th>W12</th><th>W13</th><th>W14</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="gantt-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANE 4: RACI MATRIX -->
-                <div id="pmo-pane-raci" class="pmo-pane">
-                    <div class="card">
-                        <div class="card-header">
-                            <div>
-                                <div class="card-title">👥 Ma trận Phân công Trách nhiệm RACI</div>
-                                <span style="font-size:12px; color:var(--text-muted);">
-                                    <strong>R</strong>: Thực hiện (Responsible) • <strong>A</strong>: Phê duyệt/Chịu trách nhiệm cuối (Accountable) • <strong>C</strong>: Tham vấn (Consulted) • <strong>I</strong>: Nhận thông báo (Informed)
-                                </span>
-                            </div>
-                        </div>
-                        <div class="table-responsive">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Hạng mục công việc / Quyết định</th>
-                                        <th style="text-align:center;">Giám đốc Dự án (PM)</th>
-                                        <th style="text-align:center;">Trưởng khoa Tiếp nhận / BS</th>
-                                        <th style="text-align:center;">Business Analyst (BA)</th>
-                                        <th style="text-align:center;">Tech Lead / Dev</th>
-                                        <th style="text-align:center;">QA / KTV Xét nghiệm</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="raci-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANE 5: BUDGET -->
-                <div id="pmo-pane-budget" class="pmo-pane">
-                    <div class="kpi-pill-row">
-                        <div class="kpi-pill">
-                            <div class="lbl">TỔNG DỰ TOÁN NGÂN SÁCH</div>
-                            <div class="val" style="color:var(--primary);">485.000.000 ₫</div>
-                        </div>
-                        <div class="kpi-pill">
-                            <div class="lbl">CHI PHÍ CƠ SỞ (BASELINE)</div>
-                            <div class="val">440.000.000 ₫</div>
-                        </div>
-                        <div class="kpi-pill">
-                            <div class="lbl">QUỸ DỰ PHÒNG RỦI RO (10%)</div>
-                            <div class="val" style="color:var(--yellow);">45.000.000 ₫</div>
-                        </div>
-                        <div class="kpi-pill">
-                            <div class="lbl">ĐÃ GIẢI NGÂN ĐẾN TUẦN 6</div>
-                            <div class="val" style="color:var(--green);">182.000.000 ₫ (37.5%)</div>
-                        </div>
-                    </div>
-
-                    <div class="charts-grid">
-                        <div class="chart-card">
-                            <div class="chart-card-header">
-                                <div>
-                                    <div class="chart-card-title">Phân bổ Ngân sách theo Nhóm hạng mục</div>
-                                    <div class="chart-card-sub">Tỷ trọng chi phí nhân sự, hạ tầng thiết bị và dự phòng</div>
-                                </div>
-                            </div>
-                            <div class="chart-wrapper">
-                                <canvas id="chart-pmo-budget"></canvas>
-                            </div>
-                        </div>
-                        <div class="card" style="margin-bottom:0;">
-                            <div class="card-header">
-                                <div class="card-title">Bảng Chi tiết Dự toán & Giải ngân (ĐVT: VNĐ)</div>
-                            </div>
-                            <div class="table-responsive">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Hạng mục chi phí</th>
-                                            <th>Dự toán</th>
-                                            <th>Đã giải ngân</th>
-                                            <th>Tỷ trọng</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="budget-table-body"></tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- PANE 6: RISK REGISTER -->
-                <div id="pmo-pane-risk" class="pmo-pane">
-                    <div class="card">
-                        <div class="card-header">
-                            <div>
-                                <div class="card-title">⚠️ Sổ Đăng ký & Kiểm soát Rủi ro Dự án (Risk Register)</div>
-                                <span style="font-size:12px; color:var(--text-muted);">Đánh giá theo thang điểm Xác suất (1–5) × Tác động (1–5) = Điểm rủi ro</span>
-                            </div>
-                            <button class="btn btn-primary btn-sm" onclick="openRiskModal()">+ Thêm Rủi ro mới</button>
-                        </div>
-                        <div class="table-responsive">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Mã RR</th>
-                                        <th>Mô tả rủi ro</th>
-                                        <th>Nhóm</th>
-                                        <th style="text-align:center;">XS × TĐ</th>
-                                        <th>Mức độ</th>
-                                        <th>Kế hoạch giảm thiểu & Ứng phó</th>
-                                        <th>Chủ sở hữu</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="risk-table-body"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
         </div>
     </main>
 
@@ -1969,61 +1591,6 @@
             <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
                 <button class="btn btn-outline" onclick="closeLabModal()">Hủy</button>
                 <button class="btn btn-success" onclick="saveLabResult()">Lưu & Cập nhật trạng thái kho</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL 3: THÊM RỦI RO PMO -->
-    <div class="modal-backdrop" id="risk-modal">
-        <div class="modal-box">
-            <div class="card-header">
-                <div class="card-title">Thêm Rủi ro vào Sổ đăng ký PMO</div>
-                <button class="btn btn-outline btn-sm" onclick="closeRiskModal()">✕</button>
-            </div>
-            <div class="form-group">
-                <label>Mô tả rủi ro</label>
-                <input type="text" id="new-risk-desc" class="form-control" placeholder="VD: Mất kết nối Internet tại xe hiến máu lưu động">
-            </div>
-            <div class="grid-2" style="gap:12px;">
-                <div class="form-group">
-                    <label>Nhóm rủi ro</label>
-                    <select id="new-risk-cat" class="form-control">
-                        <option value="Kỹ thuật & Hạ tầng">Kỹ thuật & Hạ tầng</option>
-                        <option value="An toàn Y tế & Dữ liệu">An toàn Y tế & Dữ liệu</option>
-                        <option value="Vận hành & Nhân sự">Vận hành & Nhân sự</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Chủ sở hữu (Risk Owner)</label>
-                    <input type="text" id="new-risk-owner" class="form-control" value="Tech Lead">
-                </div>
-            </div>
-            <div class="grid-2" style="gap:12px;">
-                <div class="form-group">
-                    <label>Xác suất xảy ra (1 - 5)</label>
-                    <select id="new-risk-prob" class="form-control">
-                        <option value="2">2 - Thấp</option>
-                        <option value="3" selected>3 - Trung bình</option>
-                        <option value="4">4 - Cao</option>
-                        <option value="5">5 - Rất cao</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Mức độ tác động (1 - 5)</label>
-                    <select id="new-risk-imp" class="form-control">
-                        <option value="3">3 - Trung bình</option>
-                        <option value="4" selected>4 - Nghiêm trọng</option>
-                        <option value="5">5 - Thảm họa</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Biện pháp giảm thiểu & Ứng phó</label>
-                <input type="text" id="new-risk-mit" class="form-control" placeholder="VD: Trang bị bộ phát 4G dự phòng & chế độ lưu đệm Offline">
-            </div>
-            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
-                <button class="btn btn-outline" onclick="closeRiskModal()">Hủy</button>
-                <button class="btn btn-primary" onclick="saveNewRisk()">Lưu vào Risk Register</button>
             </div>
         </div>
     </div>
@@ -2345,7 +1912,6 @@
                     registrationsData,
                     bagsData,
                     auditLogs,
-                    riskData,
                     station3Records,
                     bagCounter,
                     regCounter
@@ -2366,7 +1932,6 @@
                 if (Array.isArray(data.registrationsData)) registrationsData = data.registrationsData;
                 if (Array.isArray(data.bagsData)) bagsData = data.bagsData;
                 if (Array.isArray(data.auditLogs)) auditLogs = data.auditLogs;
-                if (Array.isArray(data.riskData)) riskData = data.riskData;
                 if (Array.isArray(data.station3Records)) station3Records = data.station3Records;
                 if (typeof data.bagCounter === 'number') bagCounter = data.bagCounter;
                 if (typeof data.regCounter === 'number') regCounter = data.regCounter;
@@ -2421,14 +1986,12 @@
                 'donor': 'Tiếp nhận, Khám sàng lọc & Lấy máu (Trạm 1 - 2 - 3)',
                 'inventory': 'Xét nghiệm sàng lọc & Quản lý Kho máu Barcode (Trạm 4 - 5)',
                 'emergency': 'Điều phối Yêu cầu Khẩn cấp & Phiếu Điều phối Bệnh viện',
-                'reports': 'Báo cáo Điều hành & Biểu đồ Số liệu Động (Executive Analytics)',
-                'pmo': 'Hồ sơ Quản trị Dự án (PMO): Scope, WBS 3 Cấp, Gantt 14 Tuần, RACI & Rủi ro'
+                'reports': 'Báo cáo Điều hành & Biểu đồ Số liệu Động (Executive Analytics)'
             };
             document.getElementById('topbar-title').innerText = titles[tabId];
 
             if (tabId === 'reports') updateExecutiveCharts();
             else if (tabId === 'dashboard') updateDashboardCharts();
-            else if (tabId === 'pmo') initPMOModule();
             else if (tabId === 'portal') {
                 renderPortalSiteSelect();
                 renderPortalSlotOptions();
@@ -3764,272 +3327,6 @@
             showToast('Đã xuất file CSV tổng hợp báo cáo lãnh đạo!');
         }
 
-        // =========================================================
-        // PMO MODULE
-        // =========================================================
-        const wbsData = [
-            { code: '1.0', level: 1, phase: '1', name: 'Giai đoạn 1: Khởi tạo & Phân tích nghiệp vụ y tế', owner: 'PM & BA', duration: '2 tuần (W1-W2)', status: 'Hoàn thành' },
-            { code: '1.1', level: 2, phase: '1', name: 'Khảo sát quy trình tiếp nhận đa điểm & quy định truyền máu', owner: 'BA & Trưởng khoa', duration: '1 tuần (W1)', status: 'Hoàn thành' },
-            { code: '1.1.1', level: 3, phase: '1', name: 'Tài liệu đặc tả yêu cầu nghiệp vụ (BRD) & chu kỳ 12w/3w', owner: 'BA', duration: '3 ngày', status: 'Hoàn thành' },
-            { code: '1.1.2', level: 3, phase: '1', name: 'Danh mục biểu mẫu sàng lọc QR & chuẩn mã vạch túi máu', owner: 'BS Sàng lọc', duration: '2 ngày', status: 'Hoàn thành' },
-            { code: '1.2', level: 2, phase: '1', name: 'Lập kế hoạch dự án & Phê duyệt Project Charter', owner: 'PM', duration: '1 tuần (W2)', status: 'Hoàn thành' },
-            { code: '1.2.1', level: 3, phase: '1', name: 'Chốt phạm vi Scope, WBS, RACI và Dự toán ngân sách', owner: 'PM', duration: '5 ngày', status: 'Hoàn thành' },
-
-            { code: '2.0', level: 1, phase: '2', name: 'Giai đoạn 2: Thiết kế Kiến trúc Hệ thống & UI/UX', owner: 'Tech Lead & UI/UX', duration: '2 tuần (W3-W4)', status: 'Hoàn thành' },
-            { code: '2.1', level: 2, phase: '2', name: 'Thiết kế Cơ sở dữ liệu & Bảo mật thông tin người hiến', owner: 'Tech Lead', duration: '1 tuần (W3)', status: 'Hoàn thành' },
-            { code: '2.1.1', level: 3, phase: '2', name: 'Sơ đồ ERD (Người hiến, Lịch sử hiến, Túi máu, Xét nghiệm, Xuất/Hủy)', owner: 'DB Architect', duration: '3 ngày', status: 'Hoàn thành' },
-            { code: '2.1.2', level: 3, phase: '2', name: 'Che thông tin CCCD/SĐT & phân quyền theo vai trò (RBAC)', owner: 'Security Eng', duration: '2 ngày', status: 'Hoàn thành' },
-            { code: '2.2', level: 2, phase: '2', name: 'Thiết kế Cổng Người hiến, 5 Trạm vận hành & Dashboard BI', owner: 'UI/UX Designer', duration: '1 tuần (W4)', status: 'Hoàn thành' },
-            { code: '2.2.1', level: 3, phase: '2', name: 'Prototype tương tác đặt lịch, tra cứu mã bảo mật & báo cáo động', owner: 'UI/UX Designer', duration: '5 ngày', status: 'Hoàn thành' },
-
-            { code: '3.0', level: 1, phase: '3', name: 'Giai đoạn 3: Phát triển Phần mềm & Tích hợp Thiết bị', owner: 'Đội Phát triển', duration: '6 tuần (W5-W10)', status: 'Đang thực hiện' },
-            { code: '3.1', level: 2, phase: '3', name: 'Cổng Người hiến, Quản lý Sự kiện/Quota & Trạm 1-2', owner: 'Backend & Frontend', duration: '2 tuần (W5-W6)', status: 'Hoàn thành' },
-            { code: '3.1.1', level: 3, phase: '3', name: 'Đặt lịch toàn phần/tiểu cầu, giới hạn khung giờ & kiểm tra chu kỳ', owner: 'Dev Team', duration: '1 tuần', status: 'Hoàn thành' },
-            { code: '3.1.2', level: 3, phase: '3', name: 'Khóa duyệt an toàn & in đồng bộ bộ tem mã vạch túi máu', owner: 'Dev Team', duration: '1 tuần', status: 'Hoàn thành' },
-            { code: '3.2', level: 2, phase: '3', name: 'Xét nghiệm 4 chỉ số, Tách chế phẩm, Hủy túi & Kho (Trạm 3-5)', owner: 'Backend Team', duration: '2 tuần (W7-W8)', status: 'Đang thực hiện' },
-            { code: '3.2.1', level: 3, phase: '3', name: 'Khóa xuất kho tự động, cách ly dương tính & hủy túi an toàn', owner: 'Backend Dev', duration: '1 tuần', status: 'Đang thực hiện' },
-            { code: '3.2.2', level: 3, phase: '3', name: 'Tách chế phẩm (-RBC/-PLT/-FFP) & xuất phiếu điều phối BV', owner: 'Backend Dev', duration: '1 tuần', status: 'Đang thực hiện' },
-            { code: '3.3', level: 2, phase: '3', name: 'Huy động Máu hiếm khẩn cấp & Báo cáo BI động', owner: 'Fullstack & Data', duration: '2 tuần (W9-W10)', status: 'Chưa bắt đầu' },
-            { code: '3.3.1', level: 3, phase: '3', name: 'Thuật toán ghép người hiến O-/AB- theo bán kính & gửi SMS/Zalo', owner: 'Algorithm Dev', duration: '1 tuần', status: 'Chưa bắt đầu' },
-            { code: '3.3.2', level: 3, phase: '3', name: 'Dashboard biểu đồ động thời gian thực & xuất báo cáo PDF/CSV', owner: 'Data Analyst', duration: '1 tuần', status: 'Chưa bắt đầu' },
-
-            { code: '4.0', level: 1, phase: '4', name: 'Giai đoạn 4: Kiểm thử Chất lượng (QA) & Nghiệm thu UAT', owner: 'QA & Hội đồng Y tế', duration: '2 tuần (W11-W12)', status: 'Chưa bắt đầu' },
-            { code: '4.1', level: 2, phase: '4', name: 'Kiểm thử tích hợp, tải trọng & an toàn dữ liệu', owner: 'QA Lead', duration: '1 tuần (W11)', status: 'Chưa bắt đầu' },
-            { code: '4.1.1', level: 3, phase: '4', name: 'Kiểm thử kịch bản 500 lượt đăng ký đồng thời & quét barcode', owner: 'QA Engineer', duration: '5 ngày', status: 'Chưa bắt đầu' },
-            { code: '4.2', level: 2, phase: '4', name: 'Diễn tập vận hành thực tế (UAT) tại điểm hiến máu', owner: 'Trưởng đoàn & BS', duration: '1 tuần (W12)', status: 'Chưa bắt đầu' },
-            { code: '4.2.1', level: 3, phase: '4', name: 'Ký biên bản nghiệm thu UAT & khắc phục các lỗi phát sinh', owner: 'PM & Trưởng đoàn', duration: '5 ngày', status: 'Chưa bắt đầu' },
-
-            { code: '5.0', level: 1, phase: '5', name: 'Giai đoạn 5: Đào tạo, Go-Live & Bàn giao Vận hành', owner: 'PM & Đội Triển khai', duration: '2 tuần (W13-W14)', status: 'Chưa bắt đầu' },
-            { code: '5.1', level: 2, phase: '5', name: 'Đào tạo nhân viên y tế & cấu hình hạ tầng chính thức', owner: 'BA & DevOps', duration: '1 tuần (W13)', status: 'Chưa bắt đầu' },
-            { code: '5.1.1', level: 3, phase: '5', name: 'Tập huấn sử dụng theo vai trò & bàn giao tài liệu HDSD', owner: 'BA', duration: '5 ngày', status: 'Chưa bắt đầu' },
-            { code: '5.2', level: 2, phase: '5', name: 'Vận hành chính thức (Go-Live) & Đóng dự án PMO', owner: 'Toàn đội dự án', duration: '1 tuần (W14)', status: 'Chưa bắt đầu' },
-            { code: '5.2.1', level: 3, phase: '5', name: 'Trực hỗ trợ hiện trường ngày hội hiến máu & ký biên bản bàn giao', owner: 'PM & Tech Lead', duration: '5 ngày', status: 'Chưa bắt đầu' }
-        ];
-
-        const ganttTasks = [
-            { name: '1.1 Khảo sát & Đặc tả nghiệp vụ (BRD)', start: 1, end: 1, state: 'done' },
-            { name: '1.2 Chốt Scope, WBS & Project Charter', start: 2, end: 2, state: 'done' },
-            { name: '2.1 Thiết kế CSDL & Bảo mật thông tin', start: 3, end: 3, state: 'done' },
-            { name: '2.2 Thiết kế Cổng Người hiến, 5 Trạm & BI', start: 4, end: 4, state: 'done' },
-            { name: '3.1 Phát triển Cổng Đặt lịch, Quota & Trạm 1-2', start: 5, end: 6, state: 'done' },
-            { name: '3.2 Xét nghiệm 4 chỉ số, Tách chế phẩm & Kho', start: 7, end: 8, state: 'active' },
-            { name: '3.3 Module Máu hiếm khẩn cấp & BI Charts', start: 9, end: 10, state: 'active' },
-            { name: '4.1 Kiểm thử tích hợp & Hiệu năng tải cao', start: 11, end: 11, state: 'active' },
-            { name: '4.2 Diễn tập & Nghiệm thu UAT hiện trường', start: 12, end: 12, state: 'milestone' },
-            { name: '5.1 Đào tạo cán bộ y tế & Cài đặt thiết bị', start: 13, end: 13, state: 'active' },
-            { name: '5.2 Go-Live chính thức & Bàn giao PMO', start: 14, end: 14, state: 'milestone' }
-        ];
-
-        const raciData = [
-            { task: 'Phê duyệt Phạm vi (Scope), Ngân sách & Tiến độ 14 tuần', pm: 'R', sponsor: 'A', ba: 'C', dev: 'I', qa: 'I' },
-            { task: 'Ban hành quy tắc chu kỳ 12w/3w & tiêu chuẩn XN 4 chỉ số', pm: 'I', sponsor: 'A', ba: 'R', dev: 'C', qa: 'C' },
-            { task: 'Thiết kế kiến trúc dữ liệu, mã vạch & bảo mật thông tin', pm: 'A', sponsor: 'I', ba: 'C', dev: 'R', qa: 'C' },
-            { task: 'Phát triển các phân hệ phần mềm & biểu đồ báo cáo động', pm: 'A', sponsor: 'I', ba: 'C', dev: 'R', qa: 'I' },
-            { task: 'Kiểm thử chất lượng, an toàn khóa túi máu & diễn tập UAT', pm: 'A', sponsor: 'C', ba: 'C', dev: 'C', qa: 'R' },
-            { task: 'Đào tạo nhân sự các trạm & Ký nghiệm thu Go-Live', pm: 'R', sponsor: 'A', ba: 'R', dev: 'C', qa: 'C' }
-        ];
-
-        const budgetData = [
-            { item: '1. Nhân sự Phân tích, Thiết kế & Quản trị PMO', plan: 110000000, spent: 78000000 },
-            { item: '2. Nhân sự Phát triển Phần mềm & Tích hợp BI', plan: 195000000, spent: 82000000 },
-            { item: '3. Thiết bị quét QR/Barcode & Máy in tem nhiệt chuyên dụng', plan: 65000000, spent: 14000000 },
-            { item: '4. Hạ tầng Cloud Server, Bảo mật SSL & SMS/Zalo Gateway', plan: 40000000, spent: 8000000 },
-            { item: '5. Kiểm thử UAT, Đào tạo nhân viên y tế & Tài liệu', plan: 30000000, spent: 0 },
-            { item: '6. Quỹ dự phòng rủi ro quản trị (Contingency 10%)', plan: 45000000, spent: 0 }
-        ];
-
-        let riskData = [
-            { id: 'RR-01', desc: 'Mất kết nối Internet tại các điểm hiến máu lưu động gây gián đoạn Check-in', cat: 'Kỹ thuật & Hạ tầng', prob: 3, imp: 4, mit: 'Trang bị router 4G dự phòng đa nhà mạng và cơ chế lưu đệm cục bộ (Offline sync).', owner: 'Tech Lead' },
-            { id: 'RR-02', desc: 'Sai lệch hoặc mờ mã vạch khi dán lên túi máu và ống nghiệm trong môi trường lạnh', cat: 'An toàn Y tế & Dữ liệu', prob: 2, imp: 5, mit: 'Sử dụng giấy in tem nhiệt chống thấm nước/chịu lạnh sâu và kiểm tra quét 2 lần.', owner: 'QA & Thủ kho' },
-            { id: 'RR-03', desc: 'Thay đổi biểu mẫu khai báo y tế hoặc quy định chuyên môn trong quá trình phát triển', cat: 'Phạm vi Dự án', prob: 3, imp: 3, mit: 'Thiết kế bộ câu hỏi sàng lọc dạng cấu hình động để quản trị viên tự cập nhật.', owner: 'BA & PM' },
-            { id: 'RR-04', desc: 'Rò rỉ thông tin định danh cá nhân (CCCD, SĐT, kết quả XN) của người hiến máu', cat: 'An toàn Y tế & Dữ liệu', prob: 2, imp: 5, mit: 'Che thông tin định danh trên giao diện, phân quyền chặt và ghi Audit Log mọi thao tác.', owner: 'Security Eng' },
-            { id: 'RR-05', desc: 'Nhân viên y tế bỡ ngỡ thao tác phần mềm trong ngày đầu Go-Live gây ùn ứ tại Trạm khám', cat: 'Vận hành & Nhân sự', prob: 3, imp: 4, mit: 'Tổ chức diễn tập UAT thực tế tại Tuần 12 và bố trí kỹ thuật viên trực hỗ trợ tại chỗ.', owner: 'PM & Trưởng đoàn' }
-        ];
-
-        function switchPMOPane(paneId, btn) {
-            document.querySelectorAll('.pmo-pane').forEach(p => p.classList.remove('active'));
-            document.getElementById('pmo-pane-' + paneId).classList.add('active');
-            document.querySelectorAll('.pmo-subtab-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-            if (paneId === 'budget') renderPMOBudgetChart();
-        }
-
-        function renderWBS() {
-            const filter = document.getElementById('wbs-filter') ? document.getElementById('wbs-filter').value : 'ALL';
-            const tbody = document.getElementById('wbs-table-body');
-            if (!tbody) return;
-
-            const filtered = wbsData.filter(item => filter === 'ALL' || item.phase === filter);
-            tbody.innerHTML = filtered.map(item => {
-                const rowClass = item.level === 1 ? 'wbs-l1' : (item.level === 2 ? 'wbs-l2' : '');
-                const nameClass = item.level === 3 ? 'wbs-l3' : '';
-                const lvlBadge = item.level === 1
-                    ? '<span class="badge badge-blue">Cấp 1</span>'
-                    : (item.level === 2 ? '<span class="badge badge-gray">Cấp 2</span>' : '<span style="font-size:12px; color:var(--text-muted);">Cấp 3</span>');
-                const stBadge = item.status === 'Hoàn thành'
-                    ? '<span class="badge badge-green">✓ Hoàn thành</span>'
-                    : (item.status === 'Đang thực hiện' ? '<span class="badge badge-yellow">⏳ Đang làm</span>' : '<span class="badge badge-gray">Kế hoạch</span>');
-                return `
-                    <tr class="${rowClass}">
-                        <td><strong>${item.code}</strong></td>
-                        <td>${lvlBadge}</td>
-                        <td class="${nameClass}">${item.name}</td>
-                        <td>${item.owner}</td>
-                        <td>${item.duration}</td>
-                        <td>${stBadge}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderGantt() {
-            const tbody = document.getElementById('gantt-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = ganttTasks.map(t => {
-                let cells = '';
-                for (let w = 1; w <= 14; w++) {
-                    if (w >= t.start && w <= t.end) {
-                        const cls = t.state === 'done' ? 'done' : (t.state === 'milestone' ? 'milestone' : '');
-                        cells += `<td><div class="gantt-bar ${cls}" title="Tuần ${w}: ${t.name}"></div></td>`;
-                    } else {
-                        cells += `<td></td>`;
-                    }
-                }
-                return `<tr><td class="task-col"><strong>${t.name}</strong></td>${cells}</tr>`;
-            }).join('');
-        }
-
-        function renderRACI() {
-            const tbody = document.getElementById('raci-table-body');
-            if (!tbody) return;
-            const fmt = val => `<td class="raci-cell raci-${val}">${val}</td>`;
-            tbody.innerHTML = raciData.map(r => `
-                <tr>
-                    <td><strong>${r.task}</strong></td>
-                    ${fmt(r.pm)}
-                    ${fmt(r.sponsor)}
-                    ${fmt(r.ba)}
-                    ${fmt(r.dev)}
-                    ${fmt(r.qa)}
-                </tr>
-            `).join('');
-        }
-
-        function renderBudgetTable() {
-            const tbody = document.getElementById('budget-table-body');
-            if (!tbody) return;
-            const total = budgetData.reduce((s, x) => s + x.plan, 0);
-            tbody.innerHTML = budgetData.map(b => {
-                const pct = ((b.plan / total) * 100).toFixed(1);
-                return `
-                    <tr>
-                        <td><strong>${b.item}</strong></td>
-                        <td>${b.plan.toLocaleString('vi-VN')} ₫</td>
-                        <td style="color:var(--green); font-weight:600;">${b.spent.toLocaleString('vi-VN')} ₫</td>
-                        <td>${pct}%</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderPMOBudgetChart() {
-            if (typeof Chart === 'undefined') return;
-            const ctx = document.getElementById('chart-pmo-budget');
-            if (!ctx) return;
-            destroyChartIfExists('pmoBudget');
-            chartsRegistry['pmoBudget'] = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['Phân tích & PMO', 'Phát triển & BI', 'Thiết bị Barcode/QR', 'Cloud & SMS', 'UAT & Đào tạo', 'Dự phòng 10%'],
-                    datasets: [{
-                        data: budgetData.map(b => b.plan / 1000000),
-                        backgroundColor: ['#2563eb', '#dc2626', '#16a34a', '#0ea5e9', '#8b5cf6', '#f59e0b'],
-                        borderWidth: 2
-                    }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { boxWidth: 12, font: { size: 11.5 } } } } }
-            });
-        }
-
-        function renderRisks() {
-            const tbody = document.getElementById('risk-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = riskData.map(r => {
-                const score = r.prob * r.imp;
-                let lvlBadge = '<span class="badge badge-yellow">Trung bình (' + score + ')</span>';
-                if (score >= 12) lvlBadge = '<span class="badge badge-red">Cao (' + score + ')</span>';
-                else if (score <= 6) lvlBadge = '<span class="badge badge-green">Thấp (' + score + ')</span>';
-                return `
-                    <tr>
-                        <td><strong>${r.id}</strong></td>
-                        <td><strong>${r.desc}</strong></td>
-                        <td>${r.cat}</td>
-                        <td style="text-align:center;">${r.prob} × ${r.imp}</td>
-                        <td>${lvlBadge}</td>
-                        <td>${r.mit}</td>
-                        <td><strong>${r.owner}</strong></td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function openRiskModal() {
-            document.getElementById('risk-modal').style.display = 'flex';
-        }
-        function closeRiskModal() {
-            document.getElementById('risk-modal').style.display = 'none';
-        }
-        function saveNewRisk() {
-            const desc = document.getElementById('new-risk-desc').value.trim();
-            const cat = document.getElementById('new-risk-cat').value;
-            const owner = document.getElementById('new-risk-owner').value.trim() || 'PM';
-            const prob = parseInt(document.getElementById('new-risk-prob').value, 10);
-            const imp = parseInt(document.getElementById('new-risk-imp').value, 10);
-            const mit = document.getElementById('new-risk-mit').value.trim();
-
-            if (!desc || !mit) {
-                showToast('Vui lòng nhập đầy đủ mô tả rủi ro và biện pháp ứng phó!', true);
-                return;
-            }
-            const nextId = 'RR-0' + (riskData.length + 1);
-            riskData.unshift({ id: nextId, desc, cat, prob, imp, mit, owner });
-            renderRisks();
-            saveStateToStorage();
-            closeRiskModal();
-            addAuditLog('PMO', `Thêm rủi ro mới ${nextId} (${desc})`);
-            showToast(`Đã thêm rủi ro ${nextId} vào Sổ đăng ký PMO!`);
-        }
-
-        function exportPMOCSV() {
-            const rows = [
-                ['HO SO QUAN TRI DU AN PMO - LIFELINK BDMS'],
-                ['Ma WBS', 'Cap', 'Hang muc cong viec', 'Phu trach', 'Thoi luong', 'Trang thai'],
-                ...wbsData.map(w => [w.code, 'Cap ' + w.level, w.name, w.owner, w.duration, w.status]),
-                [],
-                ['SO DANG KY RUI RO (RISK REGISTER)'],
-                ['Ma RR', 'Mo ta rui ro', 'Nhom', 'Diem rui ro', 'Bien phap giam thieu', 'Chu so huu'],
-                ...riskData.map(r => [r.id, r.desc, r.cat, r.prob * r.imp, r.mit, r.owner])
-            ];
-            const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement('a');
-            link.setAttribute('href', encodedUri);
-            link.setAttribute('download', 'LifeLink_HoSoPMO_WBS_Risk_2026.csv');
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('Đã xuất file CSV Hồ sơ PMO (WBS & Risk Register)!');
-        }
-
-        function initPMOModule() {
-            renderWBS();
-            renderGantt();
-            renderRACI();
-            renderBudgetTable();
-            renderRisks();
-            renderPMOBudgetChart();
-        }
-
         // Initial Boot
         loadStateFromStorage();
         renderSlotQuotas();
@@ -4046,3 +3343,4 @@
     </script>
 </body>
 </html>
+```[cite: 9, 10]
